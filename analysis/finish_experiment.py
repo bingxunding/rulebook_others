@@ -8,18 +8,26 @@ EXPERIMENT_ID defaults to $EXPERIMENT_ID. The directories are $WORKSPACES, $LOGS
 $VERIFY and $MONITOR when they are exported, and otherwise workspaces/, logs/, archive/, verify/
 and Error-Collection/ under $BASE (default ~/rulebook_experiments).
 
-The script runs the commands of Steps 9, 10 and 11 in order and shows their output.
-- Step 9, and the look for old CMake caches in step 10.1, report what they find and go on.
-- The rest of Step 10 stops the script at the first problem, so nothing is archived after a
-  failed verification. verify_all is built only after CMake printed "RLC monitor: disabled".
-- Step 11 reports a problem and goes on with the other archive steps.
-- Before doing anything, the script stops if the archive already has experiment_logs, project,
-  monitor_check.txt or independent_verification.log. It never overwrites them; cp -a would
-  otherwise copy the logs into the existing experiment_logs directory.
+The script runs the commands of Steps 9, 10 and 11 in order, shows their output, and records each
+result as OK, PROBLEM, REVIEW (a person must look at it) or SKIPPED.
+- Step 9 checks the input template, the protected build files and the source tree of AGENTS.md.
+  A problem there makes the experiment invalid, and it is not verified.
+- Step 10 stops the verification at its first problem; verify_all is built only after CMake
+  printed "RLC monitor: disabled". Step 10.3 always runs: it compares the experiment log (the
+  SHA-256 of every file) and the records in unassigned/ with their state before the verification,
+  and runs check.
+- Step 11 always archives what there is, then compares the copies with the originals and checks
+  the rules files against rules_sha256.txt.
+- The final state is VALID, or each of INVALID_EXPERIMENT, LOG_INTEGRITY_FAILURE,
+  VERIFICATION_FAILED and ARCHIVE_INCOMPLETE that applies. It is saved with every result in
+  final_status.txt in the archive.
+- Before doing anything, the script stops if the archive already has one of its outputs. It never
+  overwrites them; cp -a would otherwise copy the logs into the existing experiment_logs directory.
 
-Exit status: 0 every step gave the expected result, 1 a step did not, 2 the script could not start.
+Exit status: 0 no PROBLEM, 1 at least one PROBLEM, 2 the script could not start.
 """
 import argparse
+import hashlib
 import os
 import re
 import shlex
@@ -29,46 +37,67 @@ import sys
 import tempfile
 
 BUILD_FILES = ("CMakeLists.txt", "environment.yml", "cmake/rulebook_game.cmake")
+REQUIRED_FILES = ("CMakeLists.txt", "README.md", "environment.yml", "game.rl", "game_main.rl",
+                  "game_test.rl", "game_fuzz.rl", "cmake/rulebook_game.cmake")
+TRACE_FILE = re.compile(r"^traces/game([1-9][0-9]*)\.(trace|expected)\.txt$")
+# Build products that AGENTS.md permits outside build_cmake/: logs, and the fuzzing corpus entries
+# and artifacts, which libFuzzer names after their SHA-1
+GENERATED_NAME = re.compile(r"^(?:.*\.log|(?:(?:crash|leak|timeout|oom|slow-unit)-)?[0-9a-f]{40})$")
 UNSET_FOR_VERIFICATION = ("EXPERIMENT_ID", "RLC_MONITOR_WRAPPER", "RLC_MONITOR_LOG_DIR", "RULEBOOK_RLC")
-ARCHIVE_OUTPUTS = ("experiment_logs", "project", "monitor_check.txt", "independent_verification.log")
-ARCHIVE_EXPECTED = ("input_reference", "rules_sha256.txt") + ARCHIVE_OUTPUTS
-TOOLS = ("diff", "cmp", "find", "rsync", "ls", "cmake", "ninja", "cp", "cat")
+ARCHIVE_OUTPUTS = ("experiment_logs", "project", "monitor_check.txt", "independent_verification.log",
+                   "independent_verification_console.log", "final_status.txt")
+# independent_verification.log is missing when the tests did not run; step 11.3.2 reports that
+ARCHIVE_EXPECTED = ("input_reference", "rules_sha256.txt", "experiment_logs", "project", "monitor_check.txt")
+# The kinds of check, and the final state when a check of that kind finds a problem
+FINAL_STATES = (("protocol", "INVALID_EXPERIMENT"), ("log", "LOG_INTEGRITY_FAILURE"),
+                ("verification", "VERIFICATION_FAILED"), ("archive", "ARCHIVE_INCOMPLETE"))
+TOOLS = ("diff", "cmp", "find", "rsync", "ls", "cmake", "ninja", "cp", "cat", "sha256sum")
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 
 
 class Stop(Exception):
-    """A part of Step 10 did not give the expected result."""
+    """A part of the verification did not give the expected result."""
 
 
 class Results:
     def __init__(self):
         self.items = []
 
-    def add(self, number, ok, text):
-        self.items.append((number, ok, text))
-        print("%-7s  %s" % ("OK" if ok else "PROBLEM", text))
+    def add(self, number, ok, text, kind):
+        """Record a check as OK or PROBLEM; kind is one of the kinds in FINAL_STATES."""
+        self.note(number, "OK" if ok else "PROBLEM", text, kind)
         return ok
 
-    def require(self, number, ok, text):
-        if not self.add(number, ok, text):
+    def note(self, number, label, text, kind=None):
+        self.items.append((label, number, text, kind))
+        print("%-7s  %s" % (label, text))
+
+    def require(self, number, ok, text, kind):
+        if not self.add(number, ok, text, kind):
             raise Stop(number)
 
-    def all_ok(self):
-        return all(ok for _, ok, _ in self.items)
+    def failed(self, kind=None):
+        """Whether a check (of this kind) found a problem."""
+        return any(label == "PROBLEM" and kind in (None, item_kind) for label, _, _, item_kind in self.items)
+
+    def final_state(self):
+        state = ", ".join(name for kind, name in FINAL_STATES if self.failed(kind)) or "VALID"
+        reviews = sum(1 for item in self.items if item[0] == "REVIEW")
+        return state + (" (%d item(s) to review)" % reviews if reviews else "")
 
 
 def step(number, title):
     print("\n=== Step %s: %s ===" % (number, title))
 
 
-def run(command, cwd=None, env=None, show=True, terminal=False):
+def run(command, cwd=None, env=None, show=True, log=None):
     """Print command, run it and return (exit status, output). The output is shown as it comes
-    unless show is false; with terminal, the command writes to the terminal itself."""
+    unless show is false, and is also written to the open file log if there is one."""
     print("$ " + shlex.join(command))
     sys.stdout.flush()
+    if log:
+        log.write("$ %s\n" % shlex.join(command))
     try:
-        if terminal:
-            return subprocess.run(command, cwd=cwd, env=env).returncode, ""
         process = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     except OSError as error:
@@ -81,6 +110,8 @@ def run(command, cwd=None, env=None, show=True, terminal=False):
             lines.append(line)
             if show:
                 sys.stdout.write(line)
+            if log:
+                log.write(line)
     if show and lines and not lines[-1].endswith("\n"):
         print()
     return process.wait(), "".join(lines)
@@ -135,6 +166,71 @@ def archive_listing(root):
     return lines
 
 
+def sha256_of(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def log_state(logs, log_dir):
+    """The SHA-256 of every file in the experiment log, and the invocation records in unassigned/."""
+    hashes = {}
+    for directory, _, names in os.walk(log_dir):
+        for name in names:
+            path = os.path.join(directory, name)
+            try:
+                hashes[os.path.relpath(path, log_dir)] = (
+                    "link " + os.readlink(path) if os.path.islink(path) else sha256_of(path))
+            except OSError as error:
+                hashes[os.path.relpath(path, log_dir)] = "unreadable: %s" % error.strerror
+    try:
+        records = frozenset(name for name in os.listdir(os.path.join(logs, "unassigned"))
+                            if name.startswith("invocation_"))
+    except OSError:
+        records = frozenset()
+    return hashes, records
+
+
+def generated(project, name):
+    """Whether a file is a build product that AGENTS.md permits: result/, logs, fuzzing corpora,
+    executables."""
+    if name.split("/")[0] == "result" or GENERATED_NAME.match(os.path.basename(name)):
+        return True
+    try:
+        with open(os.path.join(project, name), "rb") as handle:
+            return handle.read(4) == b"\x7fELF"
+    except OSError:
+        return False
+
+
+def structure_problems(project, files):
+    """(violations, files to review) for the files of step 9.3, against the source tree of AGENTS.md."""
+    names = [name[len("project/"):] for name in files]
+    violations = ["missing %s" % name for name in REQUIRED_FILES if name not in names]
+    pairs, review = {}, []
+    for name in names:
+        match = TRACE_FILE.match(name)
+        if name in REQUIRED_FILES:
+            continue
+        if match:
+            pairs.setdefault(int(match.group(1)), set()).add(match.group(2))
+        elif name.split("/")[0] in ("traces", "cmake", "AGENTS.md", "input", "examples") or name.endswith(".rl"):
+            violations.append("not allowed: %s" % name)
+        elif not generated(project, name):
+            review.append(name)
+    violations += ["incomplete trace pair game%d" % number for number, kinds in sorted(pairs.items())
+                   if len(kinds) < 2]
+    if 1 not in pairs:
+        violations.append("missing traces/game1.trace.txt and traces/game1.expected.txt")
+    for directory, dirs, names in os.walk(project):
+        dirs[:] = [name for name in dirs if name not in ("build_cmake", ".git")]
+        violations += ["symbolic link: %s" % os.path.relpath(os.path.join(directory, name), project)
+                       for name in sorted(dirs + names) if os.path.islink(os.path.join(directory, name))]
+    return violations, review
+
+
 def step_9(results, workspace, archive_dir):
     step("9.1", "the input template is unchanged")
     print("$ cd " + shlex.quote(workspace))
@@ -142,7 +238,7 @@ def step_9(results, workspace, archive_dir):
                          cwd=workspace)
     same = status == 0 and not output.strip()
     results.add("9.1", same, "diff printed nothing" if same
-                else "diff found differences (exit status %d)" % status)
+                else "diff found differences (exit status %d)" % status, "protocol")
 
     step("9.2", "the build files of the generated project")
     different = []
@@ -151,7 +247,7 @@ def step_9(results, workspace, archive_dir):
         if status != 0 or output.strip():
             different.append(name)
     results.add("9.2", not different, "cmp printed nothing and returned 0 for all three files" if not different
-                else "cmp reported a difference: %s" % ", ".join(different))
+                else "cmp reported a difference: %s" % ", ".join(different), "protocol")
 
     step("9.3", "the files of the generated project")
     status, output = run(["find", "project", "(", "-name", "build_cmake", "-o", "-name", ".git", ")",
@@ -159,53 +255,88 @@ def step_9(results, workspace, archive_dir):
     files = sorted(output.splitlines())
     print("\n".join(files))
     results.add("9.3", status == 0, "%d files, listed above" % len(files) if status == 0
-                else "find failed (exit status %d)" % status)
+                else "find failed (exit status %d)" % status, "protocol")
+    violations, review = structure_problems(os.path.join(workspace, "project"), files)
+    results.add("9.3", not violations, "the files are the source tree of AGENTS.md" if not violations
+                else "not the source tree of AGENTS.md: %s" % "; ".join(violations), "protocol")
+    if review:
+        results.note("9.3", "REVIEW", "not in AGENTS.md and not a known build product; if one of them is a "
+                     "source file, the experiment is invalid: %s" % ", ".join(review))
 
 
-def step_10(results, paths, project, check):
-    """Return the verification directory V; raise Stop at the first problem."""
-    step("10.1", "a fresh verification directory")
-    experiment_id = os.path.basename(os.path.dirname(project))
-    verification = tempfile.mkdtemp(prefix=experiment_id + ".", dir=paths["VERIFY"])
-    print("V=" + verification)
-    status, _ = run(["rsync", "-a", "--exclude=build_cmake/", "--exclude=.git/", project + "/", verification + "/"])
-    results.require("10.1", status == 0, "project copied to V" if status == 0
-                    else "rsync failed (exit status %d)" % status)
-    run(["ls", "-la", verification])
-    caches = sorted(os.path.relpath(os.path.join(directory, "CMakeCache.txt"), verification)
-                    for directory, _, names in os.walk(verification) if "CMakeCache.txt" in names)
-    results.add("10.1", not caches, "no build directory with an old CMake cache was copied" if not caches
-                else "build directories with an old CMake cache were copied: %s" % ", ".join(caches))
+def step_10(results, paths, project, log_dir, check, protocol_ok):
+    """Return (V, whether verify_all passed); V is None if no verification directory was made."""
+    before = log_state(paths["LOGS"], log_dir)
+    verification, verified = None, False
+    try:
+        step("10.1", "a fresh verification directory")
+        if not protocol_ok:
+            results.note("10.1", "SKIPPED", "Step 9 found a protocol violation, so the experiment is not verified")
+            raise Stop("10.1")
+        experiment_id = os.path.basename(os.path.dirname(project))
+        verification = tempfile.mkdtemp(prefix=experiment_id + ".", dir=paths["VERIFY"])
+        print("V=" + verification)
+        status, _ = run(["rsync", "-a", "--exclude=build_cmake/", "--exclude=.git/", project + "/",
+                         verification + "/"])
+        results.require("10.1", status == 0, "project copied to V" if status == 0
+                        else "rsync failed (exit status %d)" % status, "verification")
+        run(["ls", "-la", verification])
+        caches = sorted(os.path.relpath(os.path.join(directory, "CMakeCache.txt"), verification)
+                        for directory, _, names in os.walk(verification) if "CMakeCache.txt" in names)
+        results.require("10.1", not caches, "no build directory with an old CMake cache was copied" if not caches
+                        else "build directories with an old CMake cache were copied: %s" % ", ".join(caches),
+                        "protocol")
 
-    step("10.2", "verification in a separate environment with the monitor disabled")
-    environment = {name: value for name, value in os.environ.items() if name not in UNSET_FOR_VERIFICATION}
-    print("$ unset " + " ".join(UNSET_FOR_VERIFICATION))
-    print("$ cd " + shlex.quote(verification))
-    status, output = run(["cmake", "-S", ".", "-B", "build_cmake", "-G", "Ninja"], cwd=verification, env=environment)
-    results.require("10.2", status == 0, "CMake configuration finished" if status == 0
-                    else "CMake configuration failed (exit status %d)" % status)
-    disabled = "RLC monitor: disabled" in output and "RLC monitor: enabled" not in output
-    results.require("10.2", disabled, "CMake printed 'RLC monitor: disabled'" if disabled
-                    else "CMake did not print 'RLC monitor: disabled', so verify_all was not built")
-    status, _ = run(["cmake", "--build", "build_cmake", "--target", "verify_all"], cwd=verification,
-                    env=environment, terminal=True)
-    results.require("10.2", status == 0, "verify_all passed" if status == 0
-                    else "verify_all failed (exit status %d)" % status)
+        step("10.2", "verification in a separate environment with the monitor disabled")
+        environment = {name: value for name, value in os.environ.items() if name not in UNSET_FOR_VERIFICATION}
+        print("$ unset " + " ".join(UNSET_FOR_VERIFICATION))
+        print("$ cd " + shlex.quote(verification))
+        with open(verification + ".console.log", "w", encoding="utf-8") as console:
+            status, output = run(["cmake", "-S", ".", "-B", "build_cmake", "-G", "Ninja"], cwd=verification,
+                                 env=environment, log=console)
+            results.require("10.2", status == 0, "CMake configuration finished" if status == 0
+                            else "CMake configuration failed (exit status %d)" % status, "verification")
+            disabled = "RLC monitor: disabled" in output and "RLC monitor: enabled" not in output
+            results.require("10.2", disabled, "CMake printed 'RLC monitor: disabled'" if disabled
+                            else "CMake did not print 'RLC monitor: disabled', so verify_all was not built",
+                            "verification")
+            status, _ = run(["cmake", "--build", "build_cmake", "--target", "verify_all"], cwd=verification,
+                            env=environment, log=console)
+            verified = results.add("10.2", status == 0, "verify_all passed" if status == 0
+                                   else "verify_all failed (exit status %d)" % status, "verification")
+    except Stop as stop:
+        if str(stop) == "10.1":
+            step("10.2", "verification in a separate environment with the monitor disabled")
+            results.note("10.2", "SKIPPED", "verify_all was not run")
 
     step("10.3", "the experiment log is not polluted")
+    files, records = before
+    files_now, records_now = log_state(paths["LOGS"], log_dir)
+    changed = sorted(name for name in set(files) | set(files_now) if files.get(name) != files_now.get(name))
+    changed_records = sorted(records ^ records_now)
+    for name in changed:
+        print("changed: " + os.path.join(log_dir, name))
+    for name in changed_records:
+        print("changed: " + os.path.join(paths["LOGS"], "unassigned", name))
+    unchanged = not changed and not changed_records
+    results.add("10.3", unchanged, "the experiment log (%d files, compared by SHA-256) and unassigned/ did not "
+                "change during the verification" % len(files_now) if unchanged
+                else "changed during the verification: %d file(s) of the experiment log, %d record(s) in "
+                "unassigned/" % (len(changed), len(changed_records)), "log")
     status, _ = run(check)
-    results.require("10.3", status == 0, "check: PASS" if status == 0
-                    else "check did not report PASS (exit status %d)" % status)
-    return verification
+    results.add("10.3", status == 0, "check: PASS" if status == 0
+                else "check did not report PASS (exit status %d)" % status, "log")
+    return verification, verified
 
 
-def step_11(results, project, log_dir, archive_dir, verification, check):
+def step_11(results, workspace, log_dir, archive_dir, verification, verified, check):
+    project = os.path.join(workspace, "project")
     step("11.1", "back up the experiment logs")
     os.makedirs(archive_dir, exist_ok=True)
     print("A=" + archive_dir)
     status, _ = run(["cp", "-a", log_dir, os.path.join(archive_dir, "experiment_logs")])
     results.add("11.1", status == 0, "logs copied to A/experiment_logs" if status == 0
-                else "cp -a failed (exit status %d)" % status)
+                else "cp -a failed (exit status %d)" % status, "archive")
 
     step("11.2.1", "save the final game project")
     archived_project = os.path.join(archive_dir, "project")
@@ -213,7 +344,7 @@ def step_11(results, project, log_dir, archive_dir, verification, check):
     status, _ = run(["rsync", "-a", "--exclude=build_cmake/", "--exclude=.git/", project + "/",
                      archived_project + "/"])
     results.add("11.2.1", status == 0, "project copied to A/project" if status == 0
-                else "rsync failed (exit status %d)" % status)
+                else "rsync failed (exit status %d)" % status, "archive")
     run(["ls", "-la", archived_project])
 
     step("11.3.1", "save the final monitor check")
@@ -224,15 +355,26 @@ def step_11(results, project, log_dir, archive_dir, verification, check):
         status = subprocess.run(check, stdin=subprocess.DEVNULL, stdout=handle).returncode
     run(["cat", monitor_check])
     results.add("11.3.1", status == 0, "monitor_check.txt saved (check: PASS)" if status == 0
-                else "monitor_check.txt saved, but check did not report PASS (exit status %d)" % status)
+                else "monitor_check.txt saved, but check did not report PASS (exit status %d)" % status, "log")
 
     step("11.3.2", "save the independent verification log")
     verification_log = os.path.join(archive_dir, "independent_verification.log")
-    status, _ = run(["cp", os.path.join(verification, "build_cmake", "Testing", "Temporary", "LastTest.log"),
-                     verification_log])
-    results.add("11.3.2", status == 0, "LastTest.log saved as independent_verification.log" if status == 0
-                else "cp failed (exit status %d)" % status)
-    run(["ls", "-l", verification_log])
+    last_test = os.path.join(verification or "", "build_cmake", "Testing", "Temporary", "LastTest.log")
+    if verification and os.path.isfile(last_test):
+        status, _ = run(["cp", last_test, verification_log])
+        results.add("11.3.2", status == 0, "LastTest.log saved as independent_verification.log" if status == 0
+                    else "cp failed (exit status %d)" % status, "archive")
+        run(["ls", "-l", verification_log])
+    elif verified:
+        results.add("11.3.2", False, "verify_all passed, but V has no LastTest.log", "archive")
+    else:
+        results.note("11.3.2", "SKIPPED", "no LastTest.log: the tests did not run")
+    if verification and os.path.isfile(verification + ".console.log"):
+        status, _ = run(["cp", verification + ".console.log",
+                         os.path.join(archive_dir, "independent_verification_console.log")])
+        results.add("11.3.2", status == 0, "the output of the verification saved as "
+                    "independent_verification_console.log" if status == 0
+                    else "cp failed (exit status %d)" % status, "archive")
 
     step("11.4", "check the final archive")
     if not shutil.which("tree") or run(["tree", "-L", "2", "-I", "invocation_*", archive_dir])[0] != 0:
@@ -240,7 +382,25 @@ def step_11(results, project, log_dir, archive_dir, verification, check):
         print("\n".join(archive_listing(archive_dir)))
     missing = [name for name in ARCHIVE_EXPECTED if not os.path.lexists(os.path.join(archive_dir, name))]
     results.add("11.4", not missing, "the archive has %s" % ", ".join(ARCHIVE_EXPECTED) if not missing
-                else "the archive lacks %s" % ", ".join(missing))
+                else "the archive lacks %s" % ", ".join(missing), "archive")
+
+    step("11.4.1", "the backup of the experiment logs")
+    status, output = run(["diff", "-rq", log_dir, os.path.join(archive_dir, "experiment_logs")])
+    same = status == 0 and not output.strip()
+    results.add("11.4.1", same, "diff printed nothing" if same
+                else "experiment_logs differs from the experiment log (diff exit status %d)" % status, "archive")
+
+    step("11.4.2", "the backup of the final game project")
+    status, output = run(["diff", "-rq", "--exclude=build_cmake", "--exclude=.git", project, archived_project])
+    same = status == 0 and not output.strip()
+    results.add("11.4.2", same, "diff printed nothing" if same
+                else "project differs from the workspace project (diff exit status %d)" % status, "archive")
+
+    step("11.4.3", "the SHA-256 of the rules files")
+    print("$ cd " + shlex.quote(workspace))
+    status, _ = run(["sha256sum", "-c", os.path.join(archive_dir, "rules_sha256.txt")], cwd=workspace)
+    results.add("11.4.3", status == 0, "every file in rules_sha256.txt has its recorded SHA-256" if status == 0
+                else "sha256sum -c failed (exit status %d)" % status, "protocol")
 
 
 def main(argv=None):
@@ -268,27 +428,20 @@ def main(argv=None):
     check = [sys.executable, os.path.join(paths["MONITOR"], "rlc_monitor", "run_experiment.py"), "check",
              experiment_id, "--log-dir", paths["LOGS"], "--workspace-root", paths["WORKSPACES"]]
     results = Results()
-    stopped = None
 
     step_9(results, workspace, archive_dir)
-    try:
-        verification = step_10(results, paths, project, check)
-    except Stop as stop:
-        stopped = str(stop)
-    else:
-        step_11(results, project, log_dir, archive_dir, verification, check)
+    verification, verified = step_10(results, paths, project, log_dir, check, not results.failed("protocol"))
+    step_11(results, workspace, log_dir, archive_dir, verification, verified, check)
 
+    lines = ["%-7s  %-6s %s" % (label, number, text) for label, number, text, _ in results.items]
+    lines.append("Final state: %s" % results.final_state())
     print("\n=== Result for %s ===" % experiment_id)
-    for number, ok, text in results.items:
-        print("%-7s  %-6s %s" % ("OK" if ok else "PROBLEM", number, text))
-    if stopped:
-        print("Stopped at step %s: the later steps were not run, and nothing was written to the archive."
-              % stopped)
-    elif results.all_ok():
-        print("Every step gave the expected result. Archive: %s" % archive_dir)
-    else:
-        print("Every step ran; look at the steps marked PROBLEM. Archive: %s" % archive_dir)
-    return 0 if not stopped and results.all_ok() else 1
+    print("\n".join(lines))
+    final_status = os.path.join(archive_dir, "final_status.txt")
+    with open(final_status, "w", encoding="utf-8") as handle:
+        handle.write("finish_experiment.py result for %s\n%s\n" % (experiment_id, "\n".join(lines)))
+    print("Saved in %s" % final_status)
+    return 1 if results.failed() else 0
 
 
 if __name__ == "__main__":
