@@ -1,0 +1,53 @@
+{
+  "arguments": [
+    "--clang=/home/bingxunding/miniforge3/envs/rulebook_linux/bin/x86_64-conda-linux-gnu-clang",
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_010/project/game.rl",
+    "/home/bingxunding/miniforge3/envs/rulebook_linux/lib/rlc/stdlib/learn.rl",
+    "--python",
+    "-o",
+    "/tmp/tmp72mlwzto/wrapper.py",
+    "-O2",
+    "-i",
+    "/home/bingxunding/miniforge3/envs/rulebook_linux/lib/rlc/stdlib",
+    ""
+  ],
+  "cwd": "/home/bingxunding/rulebook_experiments/workspaces/experiment_010/project",
+  "duration_ms": 386,
+  "exit_code": 0,
+  "experiment_id": "experiment_010",
+  "experiment_id_issue": null,
+  "extra_inputs": [
+    {
+      "original_path": "/home/bingxunding/miniforge3/envs/rulebook_linux/lib/rlc/stdlib/learn.rl",
+      "sha256": "d71ae9ec4bc8f165e03d932936155e694c6c9eb7a7c1e63276cca62fdf3262b9"
+    }
+  ],
+  "finished_at": "2026-12-10T13:54:16.693656Z",
+  "include_dirs_outside_project": [
+    "/home/bingxunding/miniforge3/envs/rulebook_linux/lib/rlc/stdlib"
+  ],
+  "invocation_id": "invocation_20261210T135416306664Z_6de2f021",
+  "logging_complete": true,
+  "logging_errors": [],
+  "parent_cmdline": [
+    "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/python",
+    "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/rlc-action",
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_010/project/game.rl",
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_010/project/traces/game1.trace.txt",
+    "--rlc",
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_010/project/build_cmake/rlc-with-clang",
+    "--stdlib",
+    "/home/bingxunding/miniforge3/envs/rulebook_linux/lib/rlc/stdlib"
+  ],
+  "pid": 39,
+  "ppid": 38,
+  "project_root": "/home/bingxunding/rulebook_experiments/workspaces/experiment_010/project",
+  "project_snapshot_id": "cab6a560498c68182d5d455b1d71724d365768f23088a2959d6256086c5dc68f",
+  "real_rlc": "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/rlc",
+  "started_at": "2026-12-10T13:54:16.306664Z",
+  "status": "success",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_size_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_size_bytes": 0
+}

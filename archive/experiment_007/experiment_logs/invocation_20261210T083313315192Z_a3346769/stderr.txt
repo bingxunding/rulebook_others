@@ -1,0 +1,3 @@
+game.rl:625:16: error: Unexpected token: 'LSquare', expected 'Colons'
+        let Int[16] distances
+               ^

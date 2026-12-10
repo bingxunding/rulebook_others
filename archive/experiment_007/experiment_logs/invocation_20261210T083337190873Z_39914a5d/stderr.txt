@@ -1,0 +1,3 @@
+game.rl:723:17: error: Could not find matching function hit(State,Int,Int)
+            self.hit(pick, hit)
+                ^

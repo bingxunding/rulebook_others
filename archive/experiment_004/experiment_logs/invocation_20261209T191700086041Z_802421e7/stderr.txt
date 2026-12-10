@@ -1,0 +1,3 @@
+/home/bingxunding/rulebook_experiments/workspaces/experiment_004/project/game_fuzz.rl:37:28: error: Could not find matching function as_int(Byte)
+        seed = input.get(0).as_int() + 128
+                           ^

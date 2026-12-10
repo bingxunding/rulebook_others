@@ -1,0 +1,36 @@
+{
+  "arguments": [
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_007/project/game_main.rl",
+    "--clang=/home/bingxunding/miniforge3/envs/rulebook_linux/bin/x86_64-conda-linux-gnu-clang",
+    "-g",
+    "-o",
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_007/project/build_cmake/result/game"
+  ],
+  "cwd": "/home/bingxunding/rulebook_experiments/workspaces/experiment_007/project",
+  "duration_ms": 22,
+  "exit_code": 255,
+  "experiment_id": "experiment_007",
+  "experiment_id_issue": null,
+  "extra_inputs": [],
+  "finished_at": "2026-12-10T08:33:13.339242Z",
+  "include_dirs_outside_project": [],
+  "invocation_id": "invocation_20261210T083313315192Z_a3346769",
+  "logging_complete": true,
+  "logging_errors": [],
+  "parent_cmdline": [
+    "/bin/sh",
+    "-c",
+    "cd /home/bingxunding/rulebook_experiments/workspaces/experiment_007/project && /home/bingxunding/rulebook_experiments/workspaces/experiment_007/project/build_cmake/rlc-monitored /home/bingxunding/rulebook_experiments/workspaces/experiment_007/project/game_main.rl --clang=/home/bingxunding/miniforge3/envs/rulebook_linux/bin/x86_64-conda-linux-gnu-clang -g -o /home/bingxunding/rulebook_experiments/workspaces/experiment_007/project/build_cmake/result/game"
+  ],
+  "pid": 25,
+  "ppid": 23,
+  "project_root": "/home/bingxunding/rulebook_experiments/workspaces/experiment_007/project",
+  "project_snapshot_id": "3bf09f2cbb9eec1623967f99f344d5a1fbeac15597783597e1ee4537954ccbbe",
+  "real_rlc": "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/rlc",
+  "started_at": "2026-12-10T08:33:13.315192Z",
+  "status": "failed",
+  "stderr_sha256": "2a1391b5b5d7bea9605e17915911451276b2f1e89cbe42c36e4100a446c74d26",
+  "stderr_size_bytes": 117,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_size_bytes": 0
+}

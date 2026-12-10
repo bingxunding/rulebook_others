@@ -1,0 +1,3 @@
+game.rl:631:13: error: Unexpected token: 'KeywordPass', expected 'Identifier'
+        let pass = 0
+            ^

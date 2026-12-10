@@ -1,0 +1,159 @@
+# Terrans versus Xenos; six complete rounds. Hand-derived in README.
+choose_factions {faction0: 0, faction1: 2}
+place_initial {cell: 5}
+place_initial {cell: 12}
+place_initial {cell: 25}
+place_initial {cell: 55}
+place_initial {cell: 56}
+initial_booster {tile: 0}
+initial_booster {tile: 1}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 5}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+finish_gaia {}
+finish_gaia {}
+pass_round {booster: 2}
+pass_round {booster: 1}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 5}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+finish_gaia {}
+finish_gaia {}
+pass_round {booster: 0}
+pass_round {booster: 2}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 5}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+finish_gaia {}
+finish_gaia {}
+pass_round {booster: 1}
+pass_round {booster: 0}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 5}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+finish_gaia {}
+finish_gaia {}
+pass_round {booster: 2}
+pass_round {booster: 1}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 5}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+finish_gaia {}
+finish_gaia {}
+pass_round {booster: 0}
+pass_round {booster: 2}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+income {source: 0}
+income {source: 1}
+income {source: 2}
+income {source: 3}
+income {source: 4}
+income {source: 5}
+income {source: 30}
+income {source: 31}
+income {source: 70}
+income {source: 72}
+finish_income {}
+finish_gaia {}
+finish_gaia {}
+pass_round {booster: -1}
+pass_round {booster: -1}

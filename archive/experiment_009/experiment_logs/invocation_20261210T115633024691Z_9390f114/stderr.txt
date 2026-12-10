@@ -1,0 +1,3 @@
+game.rl:23:27: error: Unexpected token: 'RPar', expected 'Comma'
+        assert(self.n < 40)
+                          ^

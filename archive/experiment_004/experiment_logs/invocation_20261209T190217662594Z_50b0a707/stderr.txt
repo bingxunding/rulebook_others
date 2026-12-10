@@ -1,0 +1,3 @@
+game.rl:1387:9: error: Unexpected token: 'KeywordType', expected 'Identifier'
+    let type = card_kind(card_id)
+        ^

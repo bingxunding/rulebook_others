@@ -1,0 +1,399 @@
+setup {seed: 0}
+orientation_slot {slot: 3}
+orientation_slot {slot: 1}
+orientation_items {part: 2, design: 0}
+orientation_items {part: 2, design: 1}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+meeting_play {hand: 0, speech: false}
+meeting_play {hand: 0, speech: false}
+meeting_pass {}
+meeting_pass {}
+meeting_exchange {amount: 0}
+meeting_exchange {amount: 0}
+meeting_next {hand: 1}
+meeting_next {hand: 1}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 3, station: 0}
+select {department: 3, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 4, station: 0}
+select {department: 4, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+sandra_select {}
+select {department: 0, station: 0}
+select {department: 0, station: 1}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 1, station: 0}
+select {department: 1, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+select {department: 2, station: 0}
+select {department: 2, station: 1}
+sandra_select {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+end_turn {}
+begin_turn {}
+meeting_play {hand: 0, speech: false}
+meeting_play {hand: 0, speech: false}
+meeting_pass {}
+meeting_pass {}
+meeting_exchange {amount: 0}
+meeting_exchange {amount: 0}
+meeting_next {hand: 1}
+meeting_next {hand: 1}
+final_finish {}
+final_finish {}

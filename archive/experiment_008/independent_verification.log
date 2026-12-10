@@ -1,0 +1,327 @@
+Start testing: Dec 10 12:36 CET
+----------------------------------------------------------
+1/5 Testing: game_test
+1/5 Test: game_test
+Command: "/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/result/game"
+Directory: /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake
+"game_test" start time: Dec 10 12:36 CET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"game_test" end time: Dec 10 12:36 CET
+"game_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: unit_test
+2/5 Test: unit_test
+Command: "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/cmake" "-DMODE=unit" "-DRLC_TEST=/home/bingxunding/miniforge3/envs/rulebook_linux/bin/rlc-test" "-DRLC=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/rlc-with-clang" "-DRLC_STDLIB=/home/bingxunding/miniforge3/envs/rulebook_linux/lib/rlc/stdlib" "-DSOURCE=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_test.rl" "-DSOURCE_DIR=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we" "-DOUTPUT=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/test/unit_test.log" "-P" "/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/cmake/rulebook_game.cmake"
+Directory: /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake
+"unit_test" start time: Dec 10 12:36 CET
+Output:
+----------------------------------------------------------
+-- Unit tests passed. See the log at /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/test/unit_test.log
+<end of output>
+Test time =   1.20 sec
+----------------------------------------------------------
+Test Passed.
+"unit_test" end time: Dec 10 12:36 CET
+"unit_test" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/5 Testing: sanitizer_test
+3/5 Test: sanitizer_test
+Command: "/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/result/game_fuzzer" "-runs=100" "-seed=418" "-max_len=256" "-timeout=5" "-artifact_prefix=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/Sanitizer/artifacts/" "/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/Sanitizer/corpus"
+Directory: /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake
+"sanitizer_test" start time: Dec 10 12:36 CET
+Output:
+----------------------------------------------------------
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 418
+INFO: Loaded 1 modules   (3443 inline 8-bit counters): 3443 [0x555efaafbc18, 0x555efaafc98b), 
+INFO: Loaded 1 PC tables (3443 PCs): 3443 [0x555efaafc990,0x555efab0a0c0), 
+INFO:        0 files found in /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/Sanitizer/corpus
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 260 ft: 260 corp: 1/1b exec/s: 0 rss: 39Mb
+	NEW_FUNC[1/5]: 0x555efa9e4640 in rl_can_sign__State_int64_t_r_bool /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game.rl:653
+	NEW_FUNC[2/5]: 0x555efa9e4c70 in rl_location_action__State_int64_t_r_bool /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game.rl:661
+#3	NEW    cov: 275 ft: 275 corp: 2/2b lim: 4 exec/s: 0 rss: 42Mb L: 1/1 MS: 1 ChangeBit-
+#10	NEW    cov: 276 ft: 340 corp: 3/3b lim: 4 exec/s: 0 rss: 44Mb L: 1/1 MS: 2 ShuffleBytes-ChangeByte-
+#100	DONE   cov: 276 ft: 340 corp: 3/3b lim: 4 exec/s: 0 rss: 45Mb
+Done 100 runs in 0 second(s)
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"sanitizer_test" end time: Dec 10 12:36 CET
+"sanitizer_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: fuzzer_test
+4/5 Test: fuzzer_test
+Command: "/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/result/game_fuzzer" "-runs=10000" "-seed=418" "-max_len=256" "-timeout=5" "-print_final_stats=1" "-artifact_prefix=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/fuzzer/artifacts/" "/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/fuzzer/corpus"
+Directory: /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake
+"fuzzer_test" start time: Dec 10 12:36 CET
+Output:
+----------------------------------------------------------
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 418
+INFO: Loaded 1 modules   (3443 inline 8-bit counters): 3443 [0x556f4ff5bc18, 0x556f4ff5c98b), 
+INFO: Loaded 1 PC tables (3443 PCs): 3443 [0x556f4ff5c990,0x556f4ff6a0c0), 
+INFO:        0 files found in /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/fuzzer/corpus
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 260 ft: 260 corp: 1/1b exec/s: 0 rss: 39Mb
+	NEW_FUNC[1/5]: 0x556f4fe44640 in rl_can_sign__State_int64_t_r_bool /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game.rl:653
+	NEW_FUNC[2/5]: 0x556f4fe44c70 in rl_location_action__State_int64_t_r_bool /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game.rl:661
+#3	NEW    cov: 275 ft: 275 corp: 2/2b lim: 4 exec/s: 0 rss: 41Mb L: 1/1 MS: 1 ChangeBit-
+#10	NEW    cov: 276 ft: 340 corp: 3/3b lim: 4 exec/s: 0 rss: 44Mb L: 1/1 MS: 2 ShuffleBytes-ChangeByte-
+	NEW_FUNC[1/5]: 0x556f4fe2a040 in rl_m_init__int8_t_8 /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/5]: 0x556f4fed0bc0 in rl_parse_from_vector__int64_t_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:98
+#733	NEW    cov: 285 ft: 352 corp: 4/12b lim: 11 exec/s: 0 rss: 46Mb L: 9/9 MS: 3 ChangeByte-ChangeBit-CMP- DE: "\000\000\000\000\000\000\000\003"-
+	NEW_FUNC[1/2]: 0x556f4fe2a8b0 in rl_m_init__GameMove /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedaef0 in rl__from_vector_impl__GameMove_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#757	NEW    cov: 290 ft: 359 corp: 5/23b lim: 11 exec/s: 0 rss: 46Mb L: 11/11 MS: 4 InsertByte-InsertByte-CrossOver-PersAutoDict- DE: "\000\000\000\000\000\000\000\003"-
+	NEW_FUNC[1/1]: 0x556f4feda810 in rl__from_vector_impl__GameChooseArtist_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#816	NEW    cov: 293 ft: 362 corp: 6/33b lim: 11 exec/s: 0 rss: 46Mb L: 10/11 MS: 4 CrossOver-ChangeBinInt-CrossOver-CopyPart-
+	NEW_FUNC[1/2]: 0x556f4fe2a870 in rl_m_init__GameDiscover /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb030 in rl__from_vector_impl__GameDiscover_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#962	NEW    cov: 297 ft: 366 corp: 7/42b lim: 11 exec/s: 0 rss: 46Mb L: 9/11 MS: 1 PersAutoDict- DE: "\000\000\000\000\000\000\000\003"-
+#1074	REDUCE cov: 297 ft: 366 corp: 7/40b lim: 11 exec/s: 0 rss: 47Mb L: 9/10 MS: 2 ChangeBit-EraseBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a920 in rl_m_init__GameInitialLocation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedae40 in rl__from_vector_impl__GameInitialLocation_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#1266	NEW    cov: 301 ft: 370 corp: 8/49b lim: 11 exec/s: 0 rss: 47Mb L: 9/10 MS: 2 ChangeBit-ChangeBinInt-
+	NEW_FUNC[1/2]: 0x556f4fe2a150 in rl_m_init__GameFame /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedc450 in rl__from_vector_impl__GameFame_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#1287	NEW    cov: 305 ft: 374 corp: 9/58b lim: 11 exec/s: 0 rss: 47Mb L: 9/10 MS: 1 ChangeByte-
+	NEW_FUNC[1/2]: 0x556f4fe2a260 in rl_m_init__GameTakeTickets /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedc0d0 in rl__from_vector_impl__GameTakeTickets_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#1367	NEW    cov: 309 ft: 378 corp: 10/68b lim: 11 exec/s: 0 rss: 47Mb L: 10/10 MS: 5 ChangeByte-CrossOver-ShuffleBytes-ShuffleBytes-PersAutoDict- DE: "\000\000\000\000\000\000\000\003"-
+	NEW_FUNC[1/2]: 0x556f4fe2aa20 in rl_m_init__GameArrangeContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedab80 in rl__from_vector_impl__GameArrangeContract_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#1726	NEW    cov: 313 ft: 382 corp: 11/81b lim: 14 exec/s: 0 rss: 47Mb L: 13/13 MS: 4 EraseBytes-ShuffleBytes-ChangeBinInt-PersAutoDict- DE: "\000\000\000\000\000\000\000\003"-
+#1737	REDUCE cov: 313 ft: 382 corp: 11/80b lim: 14 exec/s: 0 rss: 47Mb L: 9/13 MS: 1 EraseBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a190 in rl_m_init__GameSendLobby /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedc3a0 in rl__from_vector_impl__GameSendLobby_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#1903	NEW    cov: 317 ft: 386 corp: 12/90b lim: 14 exec/s: 0 rss: 48Mb L: 10/13 MS: 1 ChangeBit-
+	NEW_FUNC[1/2]: 0x556f4fe2a960 in rl_m_init__GameChooseRenowned /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedad90 in rl__from_vector_impl__GameChooseRenowned_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#1904	NEW    cov: 321 ft: 390 corp: 13/99b lim: 14 exec/s: 0 rss: 48Mb L: 9/13 MS: 1 ChangeBit-
+	NEW_FUNC[1/11]: 0x556f4fe2a720 in rl_m_init__GameDeclineContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/11]: 0x556f4fe2cc90 in rl_m_assign__AnyGameAction_GameDeclineContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#2051	NEW    cov: 423 ft: 492 corp: 14/109b lim: 14 exec/s: 0 rss: 48Mb L: 10/13 MS: 2 InsertByte-CMP- DE: "\021\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/2]: 0x556f4fe2ab20 in rl_m_init__GameFirstArtist /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4feda8c0 in rl__from_vector_impl__GameFirstArtist_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#2077	NEW    cov: 427 ft: 496 corp: 15/118b lim: 14 exec/s: 0 rss: 48Mb L: 9/13 MS: 1 CMP- DE: "\001\000\000\000\000\000\000\000"-
+#2129	REDUCE cov: 427 ft: 496 corp: 15/115b lim: 14 exec/s: 0 rss: 48Mb L: 10/10 MS: 2 CopyPart-CrossOver-
+#2437	NEW    cov: 427 ft: 505 corp: 16/132b lim: 17 exec/s: 0 rss: 48Mb L: 17/17 MS: 3 InsertRepeatedBytes-ChangeByte-CrossOver-
+	NEW_FUNC[1/3]: 0x556f4fe2bd10 in rl_m_assign__AnyGameAction_GameInitialLocation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/3]: 0x556f4fe32630 in rl_m_assign__GameInitialLocation_GameInitialLocation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#2443	NEW    cov: 438 ft: 518 corp: 17/149b lim: 17 exec/s: 0 rss: 48Mb L: 17/17 MS: 1 CrossOver-
+#2462	NEW    cov: 438 ft: 520 corp: 18/166b lim: 17 exec/s: 0 rss: 48Mb L: 17/17 MS: 4 CrossOver-CrossOver-CopyPart-ChangeBinInt-
+	NEW_FUNC[1/2]: 0x556f4fe2a340 in rl_m_init__GameUseContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedbe50 in rl__from_vector_impl__GameUseContract_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#2464	NEW    cov: 442 ft: 524 corp: 19/176b lim: 17 exec/s: 0 rss: 48Mb L: 10/17 MS: 2 ShuffleBytes-ChangeBinInt-
+	NEW_FUNC[1/4]: 0x556f4fe2f380 in rl_m_assign__AnyGameAction_GameSendLobby /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/4]: 0x556f4fe31820 in rl_m_assign__GameSendLobby_GameSendLobby /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#2482	NEW    cov: 453 ft: 536 corp: 20/192b lim: 17 exec/s: 0 rss: 48Mb L: 16/17 MS: 3 InsertByte-ChangeByte-InsertRepeatedBytes-
+	NEW_FUNC[1/3]: 0x556f4fe2ad90 in rl_m_assign__AnyGameAction_GameFirstArtist /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/3]: 0x556f4fe329b0 in rl_m_assign__GameFirstArtist_GameFirstArtist /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#2549	NEW    cov: 462 ft: 547 corp: 21/209b lim: 17 exec/s: 0 rss: 48Mb L: 17/17 MS: 2 ChangeBinInt-CMP- DE: "\001\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/3]: 0x556f4fe2aba0 in rl_m_assign__AnyGameAction_GameChooseArtist /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/3]: 0x556f4fe32a20 in rl_m_assign__GameChooseArtist_GameChooseArtist /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#2569	NEW    cov: 471 ft: 557 corp: 22/225b lim: 17 exec/s: 0 rss: 48Mb L: 16/17 MS: 5 InsertByte-ChangeByte-CrossOver-ChangeBinInt-InsertRepeatedBytes-
+#2674	NEW    cov: 471 ft: 558 corp: 23/242b lim: 17 exec/s: 0 rss: 48Mb L: 17/17 MS: 5 ChangeBinInt-PersAutoDict-ChangeBinInt-ShuffleBytes-InsertRepeatedBytes- DE: "\021\000\000\000\000\000\000\000"-
+#2693	REDUCE cov: 472 ft: 559 corp: 24/258b lim: 17 exec/s: 0 rss: 49Mb L: 16/17 MS: 4 EraseBytes-ShuffleBytes-CopyPart-InsertRepeatedBytes-
+#2791	REDUCE cov: 472 ft: 559 corp: 24/257b lim: 17 exec/s: 0 rss: 49Mb L: 16/17 MS: 3 ChangeBinInt-ShuffleBytes-EraseBytes-
+	NEW_FUNC[1/5]: 0x556f4fe2aa60 in rl_m_init__GameChooseReputation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/5]: 0x556f4fe2b360 in rl_m_assign__AnyGameAction_GameChooseReputation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#2824	REDUCE cov: 483 ft: 571 corp: 25/273b lim: 17 exec/s: 0 rss: 49Mb L: 16/17 MS: 3 ShuffleBytes-ChangeByte-ChangeBit-
+	NEW_FUNC[1/6]: 0x556f4fe2a320 in rl_m_init__GameSkipKicked /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2e5f0 in rl_m_assign__AnyGameAction_GameSkipKicked /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#2850	NEW    cov: 494 ft: 582 corp: 26/283b lim: 17 exec/s: 0 rss: 49Mb L: 10/17 MS: 1 ChangeBit-
+#2901	NEW    cov: 496 ft: 585 corp: 27/298b lim: 17 exec/s: 0 rss: 49Mb L: 15/17 MS: 1 EraseBytes-
+#2904	REDUCE cov: 496 ft: 585 corp: 27/295b lim: 17 exec/s: 0 rss: 49Mb L: 12/17 MS: 3 ChangeByte-CrossOver-EraseBytes-
+#2928	REDUCE cov: 496 ft: 585 corp: 27/294b lim: 17 exec/s: 0 rss: 49Mb L: 16/17 MS: 4 ChangeBit-EraseBytes-CopyPart-InsertRepeatedBytes-
+	NEW_FUNC[1/6]: 0x556f4fe2a1d0 in rl_m_init__GameUnavailableVisitor /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2f190 in rl_m_assign__AnyGameAction_GameUnavailableVisitor /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#3059	REDUCE cov: 507 ft: 596 corp: 28/306b lim: 17 exec/s: 0 rss: 49Mb L: 12/17 MS: 1 ChangeByte-
+#3155	REDUCE cov: 507 ft: 596 corp: 28/305b lim: 17 exec/s: 0 rss: 49Mb L: 9/17 MS: 1 EraseBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a490 in rl_m_init__GameOffer /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedba90 in rl__from_vector_impl__GameOffer_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#3162	NEW    cov: 511 ft: 600 corp: 29/317b lim: 17 exec/s: 0 rss: 49Mb L: 12/17 MS: 2 CrossOver-ChangeBit-
+	NEW_FUNC[1/2]: 0x556f4fe2aaa0 in rl_m_init__GameArrangeWork /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedaa20 in rl__from_vector_impl__GameArrangeWork_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#3249	REDUCE cov: 515 ft: 604 corp: 30/334b lim: 17 exec/s: 0 rss: 49Mb L: 17/17 MS: 2 PersAutoDict-ChangeByte- DE: "\000\000\000\000\000\000\000\003"-
+#3263	NEW    cov: 516 ft: 605 corp: 31/350b lim: 17 exec/s: 0 rss: 49Mb L: 16/17 MS: 4 InsertByte-ChangeBit-CopyPart-InsertByte-
+	NEW_FUNC[1/3]: 0x556f4fe2bb20 in rl_m_assign__AnyGameAction_GameChooseRenowned /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/3]: 0x556f4fe326a0 in rl_m_assign__GameChooseRenowned_GameChooseRenowned /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#3384	NEW    cov: 525 ft: 615 corp: 32/367b lim: 17 exec/s: 0 rss: 49Mb L: 17/17 MS: 1 PersAutoDict- DE: "\000\000\000\000\000\000\000\003"-
+#3510	REDUCE cov: 525 ft: 615 corp: 32/366b lim: 17 exec/s: 0 rss: 49Mb L: 16/17 MS: 1 EraseBytes-
+#3523	REDUCE cov: 526 ft: 616 corp: 33/383b lim: 17 exec/s: 0 rss: 49Mb L: 17/17 MS: 3 ShuffleBytes-ShuffleBytes-PersAutoDict- DE: "\000\000\000\000\000\000\000\003"-
+	NEW_FUNC[1/3]: 0x556f4fe2b550 in rl_m_assign__AnyGameAction_GameArrangeContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/3]: 0x556f4fe327f0 in rl_m_assign__GameArrangeContract_GameArrangeContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#3574	REDUCE cov: 535 ft: 626 corp: 34/400b lim: 17 exec/s: 0 rss: 49Mb L: 17/17 MS: 1 InsertRepeatedBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2aae0 in rl_m_init__GameChooseBonus /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4feda970 in rl__from_vector_impl__GameChooseBonus_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#3648	REDUCE cov: 539 ft: 630 corp: 35/411b lim: 17 exec/s: 0 rss: 49Mb L: 11/17 MS: 4 EraseBytes-ShuffleBytes-CMP-InsertRepeatedBytes- DE: "\002\000\000\000\000\000\000\000"-
+#3914	REDUCE cov: 539 ft: 630 corp: 35/410b lim: 17 exec/s: 0 rss: 50Mb L: 11/17 MS: 1 EraseBytes-
+	NEW_FUNC[1/3]: 0x556f4fe2af80 in rl_m_assign__AnyGameAction_GameChooseBonus /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/3]: 0x556f4fe32940 in rl_m_assign__GameChooseBonus_GameChooseBonus /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#3990	NEW    cov: 548 ft: 641 corp: 36/426b lim: 17 exec/s: 0 rss: 50Mb L: 16/17 MS: 1 InsertRepeatedBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a5a0 in rl_m_init__GamePromote /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb820 in rl__from_vector_impl__GamePromote_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#4049	NEW    cov: 552 ft: 645 corp: 37/440b lim: 17 exec/s: 0 rss: 50Mb L: 14/17 MS: 4 CrossOver-ChangeBit-InsertByte-CMP- DE: "\024\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/5]: 0x556f4fe3cdb0 in rl_sold__State_int64_t_r_int64_t /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game.rl:481
+	NEW_FUNC[2/5]: 0x556f4fe45180 in rl_signatures_free__State_int64_t_r_int64_t /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game.rl:671
+#4102	NEW    cov: 614 ft: 728 corp: 38/457b lim: 17 exec/s: 0 rss: 50Mb L: 17/17 MS: 3 CopyPart-ShuffleBytes-CrossOver-
+	NEW_FUNC[1/2]: 0x556f4fe2a450 in rl_m_init__GamePayOffer /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedbbd0 in rl__from_vector_impl__GamePayOffer_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#4310	NEW    cov: 618 ft: 732 corp: 39/474b lim: 17 exec/s: 0 rss: 50Mb L: 17/17 MS: 3 PersAutoDict-CMP-CrossOver- DE: "\000\000\000\000\000\000\000\003"-"\027\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/4]: 0x556f4fe2d270 in rl_m_assign__AnyGameAction_GamePromote /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/4]: 0x556f4fe31f80 in rl_m_assign__GamePromote_GamePromote /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#4324	NEW    cov: 630 ft: 745 corp: 40/490b lim: 17 exec/s: 0 rss: 50Mb L: 16/17 MS: 4 EraseBytes-ChangeBit-InsertByte-CrossOver-
+	NEW_FUNC[1/4]: 0x556f4fe2f570 in rl_m_assign__AnyGameAction_GameFame /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/4]: 0x556f4fe317b0 in rl_m_assign__GameFame_GameFame /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#4398	NEW    cov: 641 ft: 758 corp: 41/507b lim: 17 exec/s: 0 rss: 50Mb L: 17/17 MS: 4 InsertByte-ChangeByte-EraseBytes-CopyPart-
+#4454	REDUCE cov: 641 ft: 758 corp: 41/504b lim: 17 exec/s: 0 rss: 50Mb L: 9/17 MS: 1 EraseBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a7a0 in rl_m_init__GameRecycleContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb280 in rl__from_vector_impl__GameRecycleContract_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#4509	NEW    cov: 645 ft: 762 corp: 42/519b lim: 17 exec/s: 0 rss: 50Mb L: 15/17 MS: 5 ChangeByte-EraseBytes-PersAutoDict-PersAutoDict-ChangeBinInt- DE: "\001\000\000\000\000\000\000\000"-"\000\000\000\000\000\000\000\003"-
+#4571	REDUCE cov: 645 ft: 762 corp: 42/514b lim: 17 exec/s: 0 rss: 50Mb L: 10/17 MS: 2 CrossOver-EraseBytes-
+#4640	REDUCE cov: 645 ft: 762 corp: 42/513b lim: 17 exec/s: 0 rss: 51Mb L: 16/17 MS: 4 ShuffleBytes-PersAutoDict-ShuffleBytes-EraseBytes- DE: "\000\000\000\000\000\000\000\003"-
+	NEW_FUNC[1/2]: 0x556f4fe2a800 in rl_m_init__GameBuy /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb0e0 in rl__from_vector_impl__GameBuy_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#4653	REDUCE cov: 649 ft: 766 corp: 43/527b lim: 17 exec/s: 0 rss: 51Mb L: 14/17 MS: 3 InsertRepeatedBytes-PersAutoDict-ChangeBinInt- DE: "\000\000\000\000\000\000\000\003"-
+	NEW_FUNC[1/6]: 0x556f4fe2a0a0 in rl_m_init__GameAuction /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2f950 in rl_m_assign__AnyGameAction_GameAuction /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#4765	NEW    cov: 661 ft: 778 corp: 44/544b lim: 17 exec/s: 0 rss: 51Mb L: 17/17 MS: 2 ShuffleBytes-ChangeBit-
+	NEW_FUNC[1/4]: 0x556f4fe2d860 in rl_m_assign__AnyGameAction_GamePayOffer /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/4]: 0x556f4fe31cf0 in rl_m_assign__GamePayOffer_GamePayOffer /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#5009	NEW    cov: 671 ft: 789 corp: 45/561b lim: 17 exec/s: 0 rss: 51Mb L: 17/17 MS: 4 CMP-ShuffleBytes-InsertRepeatedBytes-PersAutoDict- DE: "\000\000\000\000"-"\027\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/2]: 0x556f4fe2a0e0 in rl_m_init__GameBonusFame /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedc500 in rl__from_vector_impl__GameBonusFame_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#5086	NEW    cov: 675 ft: 793 corp: 46/577b lim: 17 exec/s: 0 rss: 51Mb L: 16/17 MS: 2 InsertRepeatedBytes-ChangeByte-
+#5152	NEW    cov: 676 ft: 794 corp: 47/591b lim: 17 exec/s: 0 rss: 51Mb L: 14/17 MS: 1 CrossOver-
+#5198	REDUCE cov: 676 ft: 794 corp: 47/590b lim: 17 exec/s: 0 rss: 51Mb L: 9/17 MS: 1 EraseBytes-
+#5279	NEW    cov: 678 ft: 797 corp: 48/602b lim: 17 exec/s: 0 rss: 51Mb L: 12/17 MS: 1 EraseBytes-
+#5442	REDUCE cov: 678 ft: 797 corp: 48/601b lim: 17 exec/s: 0 rss: 51Mb L: 16/17 MS: 3 CopyPart-EraseBytes-CrossOver-
+	NEW_FUNC[1/6]: 0x556f4fe2a310 in rl_m_init__GameKickedLocation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2e7e0 in rl_m_assign__AnyGameAction_GameKickedLocation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#5549	NEW    cov: 689 ft: 808 corp: 49/610b lim: 17 exec/s: 0 rss: 52Mb L: 9/17 MS: 2 ShuffleBytes-ChangeBinInt-
+#5770	REDUCE cov: 689 ft: 808 corp: 49/609b lim: 17 exec/s: 0 rss: 52Mb L: 9/17 MS: 1 EraseBytes-
+#5940	REDUCE cov: 689 ft: 808 corp: 49/607b lim: 17 exec/s: 0 rss: 52Mb L: 12/17 MS: 5 CrossOver-ShuffleBytes-CrossOver-CopyPart-PersAutoDict- DE: "\000\000\000\000"-
+#6098	REDUCE cov: 689 ft: 808 corp: 49/606b lim: 17 exec/s: 0 rss: 52Mb L: 13/17 MS: 3 CrossOver-ChangeBit-EraseBytes-
+#6144	REDUCE cov: 689 ft: 808 corp: 49/605b lim: 17 exec/s: 0 rss: 52Mb L: 11/17 MS: 1 EraseBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a9e0 in rl_m_init__GameChooseObjective /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedac30 in rl__from_vector_impl__GameChooseObjective_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#6214	NEW    cov: 693 ft: 812 corp: 50/617b lim: 17 exec/s: 0 rss: 52Mb L: 12/17 MS: 5 ChangeBit-ChangeBinInt-InsertByte-InsertByte-ChangeBinInt-
+	NEW_FUNC[1/2]: 0x556f4fe2a650 in rl_m_init__GameSell /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb4a0 in rl__from_vector_impl__GameSell_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#6347	REDUCE cov: 697 ft: 816 corp: 51/634b lim: 17 exec/s: 0 rss: 52Mb L: 17/17 MS: 3 PersAutoDict-CrossOver-CMP- DE: "\024\000\000\000\000\000\000\000"-"\022\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/4]: 0x556f4fe2c8b0 in rl_m_assign__AnyGameAction_GameRecycleContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/4]: 0x556f4fe32370 in rl_m_assign__GameRecycleContract_GameRecycleContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#6403	REDUCE cov: 707 ft: 827 corp: 52/650b lim: 17 exec/s: 0 rss: 52Mb L: 16/17 MS: 1 CrossOver-
+#6511	REDUCE cov: 707 ft: 827 corp: 52/649b lim: 17 exec/s: 0 rss: 53Mb L: 9/17 MS: 3 CMP-InsertByte-EraseBytes- DE: "\000\000\000\000"-
+	NEW_FUNC[1/6]: 0x556f4fe2a330 in rl_m_init__GameEndTurn /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2e400 in rl_m_assign__AnyGameAction_GameEndTurn /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#6514	NEW    cov: 718 ft: 838 corp: 53/659b lim: 17 exec/s: 0 rss: 53Mb L: 10/17 MS: 3 ChangeBit-ChangeBit-CrossOver-
+#6523	REDUCE cov: 719 ft: 839 corp: 54/675b lim: 17 exec/s: 0 rss: 53Mb L: 16/17 MS: 4 ShuffleBytes-ChangeByte-CrossOver-ShuffleBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a500 in rl_m_init__GameReputation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb8d0 in rl__from_vector_impl__GameReputation_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#6540	REDUCE cov: 723 ft: 843 corp: 55/684b lim: 17 exec/s: 0 rss: 53Mb L: 9/17 MS: 2 CopyPart-ChangeBinInt-
+#6648	REDUCE cov: 723 ft: 843 corp: 55/683b lim: 17 exec/s: 0 rss: 53Mb L: 16/17 MS: 3 EraseBytes-CrossOver-CopyPart-
+#6724	REDUCE cov: 723 ft: 843 corp: 55/682b lim: 17 exec/s: 0 rss: 53Mb L: 10/17 MS: 1 EraseBytes-
+	NEW_FUNC[1/3]: 0x556f4fe2b740 in rl_m_assign__AnyGameAction_GameChooseObjective /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/3]: 0x556f4fe32780 in rl_m_assign__GameChooseObjective_GameChooseObjective /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#6761	NEW    cov: 732 ft: 853 corp: 56/699b lim: 17 exec/s: 0 rss: 53Mb L: 17/17 MS: 2 InsertByte-CopyPart-
+#6919	REDUCE cov: 732 ft: 853 corp: 56/698b lim: 17 exec/s: 0 rss: 53Mb L: 16/17 MS: 3 CrossOver-ShuffleBytes-CrossOver-
+#7058	REDUCE cov: 732 ft: 853 corp: 56/697b lim: 17 exec/s: 0 rss: 53Mb L: 13/17 MS: 4 InsertByte-ChangeByte-EraseBytes-CrossOver-
+	NEW_FUNC[1/4]: 0x556f4fe2c0f0 in rl_m_assign__AnyGameAction_GameDiscover /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/4]: 0x556f4fe324e0 in rl_m_assign__GameDiscover_GameDiscover /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#7060	NEW    cov: 742 ft: 865 corp: 57/713b lim: 17 exec/s: 0 rss: 53Mb L: 16/17 MS: 2 CopyPart-CopyPart-
+#7081	REDUCE cov: 742 ft: 865 corp: 57/711b lim: 17 exec/s: 0 rss: 53Mb L: 11/17 MS: 1 EraseBytes-
+	NEW_FUNC[1/6]: 0x556f4fe2a440 in rl_m_init__GameUnableLocation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2da50 in rl_m_assign__AnyGameAction_GameUnableLocation /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#7377	NEW    cov: 754 ft: 877 corp: 58/720b lim: 17 exec/s: 0 rss: 54Mb L: 9/17 MS: 1 ChangeByte-
+#7474	REDUCE cov: 754 ft: 877 corp: 58/719b lim: 17 exec/s: 0 rss: 54Mb L: 12/17 MS: 2 ShuffleBytes-CrossOver-
+	NEW_FUNC[1/6]: 0x556f4fe2a7e0 in rl_m_init__GameRefreshContracts /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2c6c0 in rl_m_assign__AnyGameAction_GameRefreshContracts /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#7539	NEW    cov: 765 ft: 888 corp: 59/736b lim: 17 exec/s: 0 rss: 54Mb L: 17/17 MS: 5 ShuffleBytes-PersAutoDict-ChangeBit-CopyPart-ChangeBinInt- DE: "\002\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/5]: 0x556f4fe2a7f0 in rl_m_init__GameSign /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/5]: 0x556f4fe2c4d0 in rl_m_assign__AnyGameAction_GameSign /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#7741	REDUCE cov: 775 ft: 898 corp: 60/749b lim: 17 exec/s: 0 rss: 54Mb L: 13/17 MS: 2 PersAutoDict-ChangeBinInt- DE: "\000\000\000\000"-
+#7752	REDUCE cov: 775 ft: 898 corp: 60/747b lim: 17 exec/s: 0 rss: 54Mb L: 9/17 MS: 1 EraseBytes-
+	NEW_FUNC[1/10]: 0x556f4fe2a430 in rl_m_init__GameBeginTickets /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/10]: 0x556f4fe2dc40 in rl_m_assign__AnyGameAction_GameBeginTickets /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#7878	REDUCE cov: 799 ft: 947 corp: 61/756b lim: 17 exec/s: 0 rss: 54Mb L: 9/17 MS: 1 ChangeBit-
+#7944	REDUCE cov: 800 ft: 948 corp: 62/773b lim: 17 exec/s: 0 rss: 54Mb L: 17/17 MS: 1 CrossOver-
+#8046	REDUCE cov: 800 ft: 948 corp: 62/767b lim: 17 exec/s: 0 rss: 54Mb L: 11/17 MS: 2 CopyPart-EraseBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a5e0 in rl_m_init__GameHire /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb6e0 in rl__from_vector_impl__GameHire_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#8416	NEW    cov: 804 ft: 952 corp: 63/781b lim: 17 exec/s: 0 rss: 54Mb L: 14/17 MS: 5 ChangeBit-CopyPart-CopyPart-EraseBytes-CMP- DE: "\023\000\000\000\000\000\000\000"-
+	NEW_FUNC[1/2]: 0x556f4fe2a730 in rl_m_init__GameTakeContract /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedb330 in rl__from_vector_impl__GameTakeContract_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#8423	NEW    cov: 808 ft: 956 corp: 64/797b lim: 17 exec/s: 0 rss: 54Mb L: 16/17 MS: 2 ShuffleBytes-ChangeBinInt-
+#8454	REDUCE cov: 808 ft: 956 corp: 64/796b lim: 17 exec/s: 0 rss: 54Mb L: 13/17 MS: 1 EraseBytes-
+#8630	NEW    cov: 809 ft: 957 corp: 65/805b lim: 17 exec/s: 0 rss: 55Mb L: 9/17 MS: 1 CrossOver-
+#8649	REDUCE cov: 810 ft: 958 corp: 66/822b lim: 17 exec/s: 0 rss: 55Mb L: 17/17 MS: 4 CopyPart-ShuffleBytes-CopyPart-CopyPart-
+	NEW_FUNC[1/6]: 0x556f4fe2a3b0 in rl_m_init__GameEndTickets /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/6]: 0x556f4fe2e020 in rl_m_assign__AnyGameAction_GameEndTickets /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+#8695	NEW    cov: 821 ft: 969 corp: 67/831b lim: 17 exec/s: 0 rss: 55Mb L: 9/17 MS: 1 ChangeBit-
+#8760	REDUCE cov: 821 ft: 969 corp: 67/830b lim: 17 exec/s: 0 rss: 55Mb L: 10/17 MS: 5 CopyPart-CrossOver-CopyPart-CopyPart-EraseBytes-
+#8773	REDUCE cov: 822 ft: 970 corp: 68/847b lim: 17 exec/s: 0 rss: 55Mb L: 17/17 MS: 3 InsertByte-ChangeBinInt-PersAutoDict- DE: "\022\000\000\000\000\000\000\000"-
+#8824	REDUCE cov: 822 ft: 970 corp: 68/846b lim: 17 exec/s: 0 rss: 55Mb L: 11/17 MS: 1 EraseBytes-
+#9169	REDUCE cov: 822 ft: 970 corp: 68/845b lim: 17 exec/s: 0 rss: 55Mb L: 16/17 MS: 5 CrossOver-CrossOver-ChangeBinInt-CopyPart-EraseBytes-
+#9245	NEW    cov: 822 ft: 1033 corp: 69/862b lim: 17 exec/s: 0 rss: 55Mb L: 17/17 MS: 1 CrossOver-
+#9352	REDUCE cov: 822 ft: 1033 corp: 69/861b lim: 17 exec/s: 0 rss: 55Mb L: 9/17 MS: 2 EraseBytes-InsertRepeatedBytes-
+#9398	NEW    cov: 823 ft: 1034 corp: 70/877b lim: 17 exec/s: 0 rss: 56Mb L: 16/17 MS: 1 InsertRepeatedBytes-
+	NEW_FUNC[1/2]: 0x556f4fe2a3c0 in rl_m_init__GameVisitor /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game_fuzz.rl
+	NEW_FUNC[2/2]: 0x556f4fedbce0 in rl__from_vector_impl__GameVisitor_VectorTint8_tT_int64_t_r_bool /home/bingxunding/miniforge3/envs/rulebook_linux/bin/../lib/rlc/stdlib/serialization/to_byte_vector.rl:168
+#9677	NEW    cov: 827 ft: 1038 corp: 71/894b lim: 17 exec/s: 0 rss: 56Mb L: 17/17 MS: 4 PersAutoDict-ChangeBit-ChangeBinInt-ChangeBit- DE: "\022\000\000\000\000\000\000\000"-
+#9823	REDUCE cov: 827 ft: 1038 corp: 71/893b lim: 17 exec/s: 0 rss: 56Mb L: 9/17 MS: 1 EraseBytes-
+#9854	REDUCE cov: 827 ft: 1038 corp: 71/892b lim: 17 exec/s: 0 rss: 56Mb L: 16/17 MS: 1 EraseBytes-
+#10000	DONE   cov: 827 ft: 1038 corp: 71/892b lim: 17 exec/s: 0 rss: 56Mb
+###### Recommended dictionary. ######
+"\000\000\000\000\000\000\000\003" # Uses: 171
+"\021\000\000\000\000\000\000\000" # Uses: 72
+"\001\000\000\000\000\000\000\000" # Uses: 91
+"\002\000\000\000\000\000\000\000" # Uses: 55
+"\024\000\000\000\000\000\000\000" # Uses: 47
+"\027\000\000\000\000\000\000\000" # Uses: 45
+"\000\000\000\000" # Uses: 53
+"\022\000\000\000\000\000\000\000" # Uses: 19
+"\023\000\000\000\000\000\000\000" # Uses: 13
+###### End of recommended dictionary. ######
+Done 10000 runs in 0 second(s)
+stat::number_of_executed_units: 10000
+stat::average_exec_per_sec:     0
+stat::new_units_added:          104
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              56
+<end of output>
+Test time =   0.63 sec
+----------------------------------------------------------
+Test Passed.
+"fuzzer_test" end time: Dec 10 12:36 CET
+"fuzzer_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: trace_test
+5/5 Test: trace_test
+Command: "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/cmake" "-DMODE=trace" "-DRLC_ACTION=/home/bingxunding/miniforge3/envs/rulebook_linux/bin/rlc-action" "-DRLC=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/rlc-with-clang" "-DRLC_STDLIB=/home/bingxunding/miniforge3/envs/rulebook_linux/lib/rlc/stdlib" "-DSOURCE=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/game.rl" "-DSOURCE_DIR=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we" "-DTRACE_DIR=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/traces" "-DLOG_DIR=/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/test/traces" "-P" "/home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/cmake/rulebook_game.cmake"
+Directory: /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake
+"trace_test" start time: Dec 10 12:36 CET
+Output:
+----------------------------------------------------------
+-- game1.trace.txt passed. Log: /home/bingxunding/rulebook_experiments/verify/experiment_008.ffqfw_we/build_cmake/temp/test/traces/game1.log
+<end of output>
+Test time =   4.91 sec
+----------------------------------------------------------
+Test Passed.
+"trace_test" end time: Dec 10 12:36 CET
+"trace_test" time elapsed: 00:00:04
+----------------------------------------------------------
+
+End testing: Dec 10 12:36 CET

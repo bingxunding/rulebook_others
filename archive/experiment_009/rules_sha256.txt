@@ -1,0 +1,2 @@
+5ac731daacf34d70cf33b89f23cc223a4d82fb257d357236000005c54ac901d6  source_template/input/Kanban EV Reference Book v14 Preview (1).pdf
+b3ed1d20ca03b05ec0cfae527d1f24532b18243d1661b9c4c5deae265cfdaa74  source_template/input/Kanban EV Rules v12 Preview (1).pdf

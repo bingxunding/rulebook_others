@@ -1,0 +1,3 @@
+game.rl:420:18: error: Unexpected token: 'Identifier', expected 'Newline'
+        Bool[12] visited
+                 ^

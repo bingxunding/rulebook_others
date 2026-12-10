@@ -1,0 +1,3 @@
+/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project/game_main.rl:6:5: error: Could not find matching function print(Int)
+    print(g.state.action)
+    ^

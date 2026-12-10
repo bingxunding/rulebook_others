@@ -1,0 +1,3 @@
+/home/bingxunding/rulebook_experiments/workspaces/experiment_006/project/game_main.rl:8:5: error: Could not find matching function print(Int)
+    print(c)
+    ^

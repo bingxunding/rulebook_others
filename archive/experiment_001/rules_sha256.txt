@@ -1,0 +1,1 @@
+1b343648340dc9ca287c8c58fbccfd00d5d86f1815d0ba6e83a4df9610c776e7  source_template/input/rules.pdf

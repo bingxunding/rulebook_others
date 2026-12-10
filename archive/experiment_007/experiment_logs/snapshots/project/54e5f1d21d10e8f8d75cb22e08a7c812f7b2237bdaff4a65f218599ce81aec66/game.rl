@@ -1,0 +1,1168 @@
+import collections.vector
+
+# Spirit Island, standard cooperative base game, two players.
+# All page references below refer to Spirit Island CORE Rulebook.pdf.
+# Identifiers: terrains Jungle=0 Mountain=1 Sands=2 Wetland=3;
+# pieces Explorer=0 Town=1 City=2 Dahan=3 Presence=4.
+# Effects: Damage=0 Destroy=1 Remove=2 Replace=3 Defend=4 Fear=5,
+# RemoveBlight=6 Gather=7 Push=8 Add=9 Energy=10 GainPower=11,
+# Repeat=12 MakeFast=13 Range=14 SkipRavage=15 SkipBuild=16,
+# SkipExplore=17 SkipAll=18 DahanHealth=19 Reclaim=20.
+
+fun minimum(Int a, Int b) -> Int:
+    if a < b:
+        return a
+    return b
+
+fun maximum(Int a, Int b) -> Int:
+    if a > b:
+        return a
+    return b
+
+cls Effect:
+    Int kind
+    Int amount
+    Int pieces
+    Int replacement
+    Bool optional
+
+    fun init():
+        self.kind = 0
+        self.amount = 0
+        self.pieces = 7
+        self.replacement = 0
+        self.optional = false
+
+fun effect(Int kind, Int amount, Int pieces) -> Effect:
+    let e : Effect
+    e.kind = kind
+    e.amount = amount
+    e.pieces = pieces
+    return e
+
+cls Power:
+    Int cost
+    Int speed
+    Int range
+    Int source
+    Int target
+    Int[8] elements
+    Vector<Effect> effects
+
+    fun init():
+        self.cost = 0
+        self.speed = 0
+        self.range = 0
+        self.source = 0
+        self.target = 0
+        let i = 0
+        while i < 8:
+            self.elements[i] = 0
+            i = i + 1
+
+cls Panel:
+    Int starting
+    Int starting_terrain
+    Int[8] energy
+    Int[8] plays
+    Int energy_size
+    Int plays_size
+    Int special
+    Int innate_kind
+    Int innate_amount
+    Int innate_element
+    Int innate_threshold
+    Int innate_speed
+    Int innate_range
+
+    fun init():
+        self.starting = 1
+        self.starting_terrain = 0
+        self.energy_size = 7
+        self.plays_size = 7
+        self.special = 0
+        self.innate_kind = 0
+        self.innate_amount = 1
+        self.innate_element = 0
+        self.innate_threshold = 1
+        self.innate_speed = 0
+        self.innate_range = 1
+        let i = 0
+        while i < 8:
+            self.energy[i] = 1
+            self.plays[i] = 1
+            i = i + 1
+
+cls Board:
+    Int[8] terrain
+    Int[8] dahan
+    Int[8] towns
+    Int[8] cities
+    Int[8] blight
+    Bool[64] adjacent
+
+    fun init():
+        let i = 0
+        while i < 8:
+            self.terrain[i] = 0
+            self.dahan[i] = 0
+            self.towns[i] = 0
+            self.cities[i] = 0
+            self.blight[i] = 0
+            i = i + 1
+        i = 0
+        while i < 64:
+            self.adjacent[i] = false
+            i = i + 1
+
+    fun link(Int a, Int b):
+        self.adjacent[a * 8 + b] = true
+        self.adjacent[b * 8 + a] = true
+
+cls Catalog:
+    Power[90] powers
+    Panel[8] panels
+    Board[4] boards
+    Int[15] invader_a
+    Int[15] invader_b
+    Int[15] fear_kind
+    Int[15] fear_amount
+    Int[2] healthy_blight
+    Int[2] unhealthy_blight
+
+    fun init():
+        # PLACEHOLDER: pp.5,14,16-19; procedure d3. Unspecified card costs,
+        # ranges, amounts: independent 1,2,3 cycles; speeds Fast,Slow cycle;
+        # single elements Sun,Moon,Fire,Air,Water,Earth,Plant,Animal cycle.
+        # Effect categories cycle in the order defined on pp.3-19, implemented
+        # below: Damage, Destroy, Fear, Gather, Push, Defend, Remove, Replace,
+        # RemoveBlight, Add Dahan, Energy, GainPower, Repeat, MakeFast,
+        # Range, SkipBuild, SkipRavage, SkipAll, DahanHealth, Reclaim.
+        let i = 0
+        while i < 90:
+            self.powers[i].cost = i % 3 + 1
+            self.powers[i].range = i % 3 + 1
+            self.powers[i].speed = i % 2
+            self.powers[i].elements[i % 8] = 1
+            let e = effect(0, i % 3 + 1, 7)
+            let category = i % 20
+            if category == 1:
+                e.kind = 1
+            if category == 2:
+                e.kind = 5
+            if category == 3:
+                e.kind = 7
+                e.pieces = 8
+            if category == 4:
+                e.kind = 8
+                e.pieces = 8
+            if category == 5:
+                e.kind = 4
+            if category == 6:
+                e.kind = 2
+            if category == 7:
+                e.kind = 3
+                e.pieces = 1
+                e.replacement = 3
+            if category == 8:
+                e.kind = 6
+            if category == 9:
+                e.kind = 9
+                e.pieces = 3
+            if category == 10:
+                e.kind = 10
+                self.powers[i].target = 10
+            if category == 11:
+                e.kind = 11
+                self.powers[i].target = 10
+            if category == 12:
+                e.kind = 12
+                self.powers[i].target = 10
+            if category == 13:
+                e.kind = 13
+                self.powers[i].target = 10
+            if category == 14:
+                e.kind = 14
+                self.powers[i].target = 10
+            if category == 15:
+                e.kind = 16
+            if category == 16:
+                e.kind = 15
+            if category == 17:
+                e.kind = 18
+            if category == 18:
+                e.kind = 19
+            if category == 19:
+                e.kind = 20
+                self.powers[i].target = 10
+            if e.kind == 7 or e.kind == 8:
+                e.optional = true
+            self.powers[i].effects.append(e)
+            i = i + 1
+        # Stated illustrated cards: p.16 Sap the Strength of Multitudes;
+        # p.19 Call to Migrate; p.7 four exposed unique cards.
+        self.powers[32].cost = 0
+        self.powers[32].speed = 0
+        self.powers[32].range = 1
+        self.powers[32].effects.clear()
+        self.powers[32].effects.append(effect(4, 5, 7))
+        self.powers[32].elements[0] = 0
+        self.powers[32].elements[4] = 1
+        self.powers[32].elements[7] = 1
+        self.powers[33].cost = 1
+        self.powers[33].speed = 1
+        self.powers[33].range = 1
+        self.powers[33].effects.clear()
+        let gather = effect(7, 3, 8)
+        gather.optional = true
+        self.powers[33].effects.append(gather)
+        let push = effect(8, 3, 8)
+        push.optional = true
+        self.powers[33].effects.append(push)
+        let j = 0
+        while j < 8:
+            self.powers[33].elements[j] = 0
+            j = j + 1
+        self.powers[33].elements[2] = 1
+        self.powers[33].elements[3] = 1
+        self.powers[33].elements[7] = 1
+        # PLACEHOLDER: pp.6,14; d3/d6. Unknown panel data and track sizes.
+        # Thirteen Presence per spirit fixes covered track spaces after setup.
+        # Unstated track numbers start with 1,2,3 cycle, adjusted to monotonic
+        # benefits by d6: 1,2,3,3,3,3,3,3. Track split 6+remaining.
+        i = 0
+        while i < 8:
+            self.panels[i].starting = i % 3 + 1
+            self.panels[i].starting_terrain = i % 4
+            self.panels[i].energy_size = 7
+            self.panels[i].plays_size = 8 - self.panels[i].starting
+            self.panels[i].innate_kind = i % 3
+            self.panels[i].innate_amount = i % 3 + 1
+            self.panels[i].innate_element = i % 8
+            self.panels[i].innate_threshold = i % 3 + 1
+            self.panels[i].innate_speed = i % 2
+            self.panels[i].innate_range = i % 3 + 1
+            j = 0
+            while j < 8:
+                self.panels[i].energy[j] = minimum(j + 1, 3)
+                self.panels[i].plays[j] = minimum(j + 1, 3)
+                j = j + 1
+            i = i + 1
+        # Lightning's Swift Strike: p.14 illustration, including setup.
+        self.panels[0].starting = 2
+        self.panels[0].starting_terrain = 3
+        self.panels[0].energy_size = 8
+        self.panels[0].plays_size = 5
+        self.panels[0].energy[0] = 1
+        self.panels[0].energy[1] = 1
+        self.panels[0].energy[2] = 2
+        self.panels[0].energy[3] = 2
+        self.panels[0].energy[4] = 3
+        self.panels[0].energy[5] = 4
+        self.panels[0].energy[6] = 4
+        self.panels[0].energy[7] = 5
+        j = 0
+        while j < 5:
+            self.panels[0].plays[j] = j + 2
+            j = j + 1
+        # Other stated starts and special rules are p.7 illustrations.
+        self.panels[1].energy[0] = 2
+        self.panels[2].energy[0] = 1
+        self.panels[3].energy[0] = 0
+        self.panels[1].plays[0] = 1
+        self.panels[2].plays[0] = 1
+        self.panels[3].plays[0] = 1
+        # PLACEHOLDER: pp.5-6, d3. Unshown Fear effects cycle through defined
+        # Remove/Defend/Fear, with amount 1,2,3; apply each player (p.9).
+        i = 0
+        while i < 15:
+            self.fear_kind[i] = i % 3
+            self.fear_amount[i] = i % 3 + 1
+            self.invader_a[i] = i % 4
+            self.invader_b[i] = -1
+            i = i + 1
+        # Four stage I terrains, four stage II terrains plus Coastal, six
+        # unordered pairs of distinct terrains in stage III (pp.6,10).
+        self.invader_a[4] = 0
+        self.invader_a[5] = 1
+        self.invader_a[6] = 2
+        self.invader_a[7] = 3
+        self.invader_a[8] = 4
+        self.invader_a[9] = 0
+        self.invader_b[9] = 1
+        self.invader_a[10] = 0
+        self.invader_b[10] = 2
+        self.invader_a[11] = 0
+        self.invader_b[11] = 3
+        self.invader_a[12] = 1
+        self.invader_b[12] = 2
+        self.invader_a[13] = 1
+        self.invader_b[13] = 3
+        self.invader_a[14] = 2
+        self.invader_b[14] = 3
+        # PLACEHOLDER: p.6 healthy-side amounts missing, d3: 1,2 per player.
+        # Downward Spiral's 5 per player and one destroyed Presence are p.5.
+        self.healthy_blight[0] = 2
+        self.healthy_blight[1] = 4
+        self.unhealthy_blight[0] = 10
+        # PLACEHOLDER: p.5 other Blight card amount, d3: 1 per player.
+        self.unhealthy_blight[1] = 2
+        # PLACEHOLDER: pp.6,13 d5 remaining map data; see README limitations.
+        i = 0
+        while i < 4:
+            j = 0
+            while j < 8:
+                self.boards[i].terrain[j] = j % 4
+                self.boards[i].dahan[j] = 0
+                j = j + 1
+            self.boards[i].dahan[0] = 1
+            self.boards[i].dahan[1] = 2
+            self.boards[i].dahan[2] = 3
+            self.boards[i].towns[0] = 1
+            self.boards[i].cities[1] = 1
+            self.boards[i].blight[3] = 1
+            j = 0
+            while j < 8:
+                let k = j + 1
+                while k < 8:
+                    let dx = j % 3 - k % 3
+                    let dy = j / 3 - k / 3
+                    if dx >= -1 and dx <= 1 and dy >= -1 and dy <= 1:
+                        self.boards[i].link(j, k)
+                    k = k + 1
+                j = j + 1
+            i = i + 1
+
+cls Piece:
+    Int kind
+    Int land
+    Int owner
+    Int damage
+
+    fun init():
+        self.kind = 0
+        self.land = -1
+        self.owner = -1
+        self.damage = 0
+
+cls Spirit:
+    Int panel
+    Int energy
+    Int top
+    Int bottom
+    Int stage
+    Int played
+    Int fast_used
+    Int range_bonus
+    Int fast_bonus
+    Bool innate_used
+    Bool reclaim_used
+    Int[8] elements
+
+    fun init():
+        self.panel = -1
+        self.energy = 0
+        self.top = 0
+        self.bottom = 0
+        self.stage = 0
+        self.played = 0
+        self.fast_used = 0
+        self.range_bonus = 0
+        self.fast_bonus = 0
+        self.innate_used = false
+        self.reclaim_used = false
+        let i = 0
+        while i < 8:
+            self.elements[i] = 0
+            i = i + 1
+
+cls Land:
+    Int terrain
+    Bool coastal
+    Int blight
+    Int defense
+    Int dahan_health
+    Int skip
+    Bool acted
+
+    fun init():
+        self.terrain = 0
+        self.coastal = false
+        self.blight = 0
+        self.defense = 0
+        self.dahan_health = 0
+        self.skip = 0
+        self.acted = false
+
+cls State:
+    Spirit[2] spirits
+    Land[16] lands
+    Vector<Piece> pieces
+    Int[2] boards
+    Bool[256] adjacent
+    Int[90] owner
+    Int[90] card_state
+    Bool[90] used
+    Bool[90] made_fast
+    Int[12] invaders
+    Bool[15] invader_selected
+    Int[9] fears
+    Bool[15] fear_selected
+    Int fear_selected_count
+    Int invader_selected_count
+    Int round
+    Int phase
+    Int result
+    Int fear
+    Int earned
+    Int resolved_fear
+    Int fear_player
+    Int terror
+    Int blight_card
+    Int blight_pool
+    Bool blighted
+    Int ravage
+    Int build
+    Int explore
+    Int deck_index
+    Int cascade
+    Int ravage_land
+    Int damage_left
+    Int damage_land
+    Int power_player
+    Int power_target
+    Int active_card
+    Int effect_index
+    Int effect_left
+    Vector<Effect> effects
+    Int gain_player
+    Int gain_deck
+    Int[4] drawn
+    Int draw_count
+    Bool must_forget
+    Int growth_player
+    Int growth_adds
+    Int growth_range
+    Int growth_power
+    Int growth_energy
+    Int destroy_player
+    Int repeat_player
+    Int repeat_remaining
+    Int repeat_speed
+    Bool repeating
+    Bool lose_pending
+
+    fun init():
+        self.boards[0] = -1
+        self.boards[1] = -1
+        let i = 0
+        while i < 256:
+            self.adjacent[i] = false
+            i = i + 1
+        i = 0
+        while i < 90:
+            self.owner[i] = -1
+            self.card_state[i] = 0
+            self.used[i] = false
+            self.made_fast[i] = false
+            i = i + 1
+        i = 0
+        while i < 15:
+            self.invader_selected[i] = false
+            self.fear_selected[i] = false
+            i = i + 1
+        i = 0
+        while i < 12:
+            self.invaders[i] = -1
+            i = i + 1
+        i = 0
+        while i < 9:
+            self.fears[i] = -1
+            i = i + 1
+        i = 0
+        while i < 4:
+            self.drawn[i] = -1
+            i = i + 1
+        self.fear_selected_count = 0
+        self.invader_selected_count = 0
+        self.round = 1
+        self.phase = 0
+        self.result = 0
+        self.fear = 0
+        self.earned = 0
+        self.resolved_fear = 0
+        self.fear_player = 0
+        self.terror = 1
+        self.blight_card = -1
+        self.blight_pool = 0
+        self.blighted = false
+        self.ravage = -1
+        self.build = -1
+        self.explore = -1
+        self.deck_index = 0
+        self.cascade = -1
+        self.ravage_land = -1
+        self.damage_left = 0
+        self.damage_land = -1
+        self.power_player = -1
+        self.power_target = -1
+        self.active_card = -1
+        self.effect_index = 0
+        self.effect_left = 0
+        self.gain_player = -1
+        self.gain_deck = -1
+        self.draw_count = 0
+        self.must_forget = false
+        self.growth_player = -1
+        self.growth_adds = 0
+        self.growth_range = 0
+        self.growth_power = 0
+        self.growth_energy = 0
+        self.destroy_player = -1
+        self.repeat_player = -1
+        self.repeat_remaining = 0
+        self.repeat_speed = 0
+        self.repeating = false
+        self.lose_pending = false
+
+    fun count(Int land, Int kind, Int owner) -> Int:
+        let n = 0
+        for p in self.pieces:
+            if p.land == land and p.kind == kind and (owner == -1 or p.owner == owner):
+                n = n + 1
+        return n
+
+    fun add(Int land, Int kind, Int owner):
+        let p : Piece
+        p.land = land
+        p.kind = kind
+        p.owner = owner
+        self.pieces.append(p)
+
+    fun invader_count(Int land) -> Int:
+        return self.count(land, 0, -1) + self.count(land, 1, -1) + self.count(land, 2, -1)
+
+    fun presence(Int player) -> Int:
+        let n = 0
+        for p in self.pieces:
+            if p.land >= 0 and p.kind == 4 and p.owner == player:
+                n = n + 1
+        return n
+
+    fun check_end():
+        let cities = 0
+        let towns = 0
+        let explorers = 0
+        for p in self.pieces:
+            if p.land >= 0:
+                if p.kind == 0:
+                    explorers = explorers + 1
+                if p.kind == 1:
+                    towns = towns + 1
+                if p.kind == 2:
+                    cities = cities + 1
+        # p.12 sacrifice victory has priority within the resolving effect.
+        if self.terror >= 4 or (cities == 0 and (self.terror >= 3 or (towns == 0 and (self.terror >= 2 or explorers == 0)))):
+            self.result = 1
+        else:
+            if self.lose_pending or self.presence(0) == 0 or self.presence(1) == 0:
+                self.result = -1
+
+    fun generate_fear(Int amount):
+        self.fear = self.fear + amount
+        while self.fear >= 8 and self.earned < 9:
+            self.fear = self.fear - 8
+            self.earned = self.earned + 1
+            self.terror = self.earned / 3 + 1
+
+    fun remove_piece(Int index, Bool destroy):
+        if destroy:
+            if self.pieces[index].kind == 1:
+                self.generate_fear(1)
+            if self.pieces[index].kind == 2:
+                self.generate_fear(2)
+        self.pieces[index].land = -1
+        self.pieces[index].damage = 0
+
+    fun health(Int index) -> Int:
+        let kind = self.pieces[index].kind
+        if kind < 3:
+            return kind + 1
+        if kind == 3:
+            return 2 + self.lands[self.pieces[index].land].dahan_health
+        return 1
+
+    fun hit(Int index, Int amount):
+        self.pieces[index].damage = self.pieces[index].damage + amount
+        if self.pieces[index].damage >= self.health(index):
+            self.remove_piece(index, true)
+
+    fun blight(Int land, Catalog data):
+        let previous = self.lands[land].blight
+        self.lands[land].blight = previous + 1
+        self.blight_pool = self.blight_pool - 1
+        let player = 0
+        while player < 2:
+            let found = false
+            let i = 0
+            while i < self.pieces.size():
+                if !found and self.pieces[i].land == land and self.pieces[i].kind == 4 and self.pieces[i].owner == player:
+                    self.remove_piece(i, true)
+                    found = true
+                i = i + 1
+            player = player + 1
+        if self.blight_pool == 0:
+            if self.blighted:
+                self.lose_pending = true
+            else:
+                self.blighted = true
+                self.blight_pool = data.unhealthy_blight[self.blight_card]
+        self.cascade = -1
+        if previous > 0 and !self.lose_pending:
+            self.cascade = land
+
+    fun distance(Int a, Int b) -> Int:
+        let distances : Int[16]
+        let i = 0
+        while i < 16:
+            distances[i] = 100
+            i = i + 1
+        distances[a] = 0
+        let iteration = 0
+        while iteration < 16:
+            i = 0
+            while i < 16:
+                let j = 0
+                while j < 16:
+                    if self.adjacent[i * 16 + j] and distances[j] > distances[i] + 1:
+                        distances[j] = distances[i] + 1
+                    j = j + 1
+                i = i + 1
+            iteration = iteration + 1
+        return distances[b]
+
+    fun in_range(Int player, Int land, Int range, Int source) -> Bool:
+        let i = 0
+        while i < 16:
+            let required = 1
+            if source == 1:
+                required = 2
+            if self.count(i, 4, player) >= required and self.distance(i, land) <= range:
+                return true
+            i = i + 1
+        return false
+
+    fun target_ok(Power power, Int player, Int target) -> Bool:
+        if power.target >= 10:
+            return target >= 0 and target < 2 and (power.target != 11 or target != player)
+        if target < 0 or target >= 16:
+            return false
+        if !self.in_range(player, target, power.range + self.spirits[player].range_bonus, power.source):
+            return false
+        if power.target == 1:
+            return self.lands[target].coastal
+        if power.target == 2:
+            return !self.lands[target].coastal
+        if power.target == 3:
+            return self.count(target, 3, -1) > 0
+        if power.target == 4:
+            return self.invader_count(target) > 0
+        if power.target == 5:
+            return self.invader_count(target) == 0
+        if power.target == 6:
+            return self.lands[target].blight > 0
+        if power.target == 7:
+            return self.lands[target].blight == 0
+        return true
+
+    fun matches(Int card, Int land, Catalog data) -> Bool:
+        if card < 0:
+            return false
+        return self.lands[land].terrain == data.invader_a[card] or self.lands[land].terrain == data.invader_b[card] or (data.invader_a[card] == 4 and self.lands[land].coastal)
+
+    fun explore_card(Int card, Catalog data):
+        let i = 0
+        while i < 16:
+            let source = self.lands[i].coastal or self.count(i, 1, -1) + self.count(i, 2, -1) > 0
+            let j = 0
+            while j < 16:
+                if self.adjacent[i * 16 + j] and self.count(j, 1, -1) + self.count(j, 2, -1) > 0:
+                    source = true
+                j = j + 1
+            if source and self.matches(card, i, data) and (self.lands[i].skip / 4) % 2 == 0:
+                self.add(i, 0, -1)
+            i = i + 1
+
+    fun build_land(Int land):
+        if self.invader_count(land) > 0 and (self.lands[land].skip / 2) % 2 == 0:
+            if self.count(land, 1, -1) > self.count(land, 2, -1):
+                self.add(land, 2, -1)
+            else:
+                self.add(land, 1, -1)
+
+    fun ravage_start(Int land, Catalog data):
+        self.lands[land].acted = true
+        if self.lands[land].skip % 2 != 0 or self.invader_count(land) == 0:
+            return
+        let damage = self.count(land, 0, -1) + 2 * self.count(land, 1, -1) + 3 * self.count(land, 2, -1)
+        damage = maximum(0, damage - self.lands[land].defense)
+        # p.9 efficient Dahan casualties; choose the most damaged first.
+        let left = damage
+        while left > 0 and self.count(land, 3, -1) > 0:
+            let pick = -1
+            let i = 0
+            while i < self.pieces.size():
+                if self.pieces[i].land == land and self.pieces[i].kind == 3:
+                    if pick == -1:
+                        pick = i
+                    else:
+                        if self.pieces[i].damage > self.pieces[pick].damage:
+                            pick = i
+                i = i + 1
+            let hit = minimum(left, self.health(pick) - self.pieces[pick].damage)
+            self.hit(pick, hit)
+            left = left - hit
+        if damage >= 2:
+            self.blight(land, data)
+        self.ravage_land = land
+        self.damage_land = land
+        self.damage_left = 2 * self.count(land, 3, -1)
+
+    fun busy() -> Bool:
+        return self.cascade >= 0 or self.damage_left > 0 or self.power_player >= 0 or self.gain_player >= 0 or self.growth_player >= 0 or self.destroy_player >= 0
+
+    fun eligible_piece(Int index, Int mask, Int land) -> Bool:
+        if index < 0 or index >= self.pieces.size():
+            return false
+        if self.pieces[index].land != land:
+            return false
+        let bit = 1
+        let kind = 0
+        while kind < self.pieces[index].kind:
+            bit = bit * 2
+            kind = kind + 1
+        return (mask / bit) % 2 == 1
+
+    fun effect_available(Effect e) -> Bool:
+        let i = 0
+        while i < self.pieces.size():
+            if e.kind == 7:
+                if self.pieces[i].land >= 0 and self.adjacent[self.pieces[i].land * 16 + self.power_target] and self.eligible_piece(i, e.pieces, self.pieces[i].land):
+                    return true
+            else:
+                if self.eligible_piece(i, e.pieces, self.power_target):
+                    return true
+            i = i + 1
+        return false
+
+    fun begin_effects(Int player, Int target, Power power, Int card):
+        self.power_player = player
+        self.power_target = target
+        self.active_card = card
+        self.effects = power.effects
+        self.effect_index = 0
+        self.effect_left = -1
+
+    fun finish_growth(Catalog data):
+        if self.growth_player >= 0 and self.growth_adds == 0 and self.growth_power == 0 and self.gain_player == -1:
+            let p = self.growth_player
+            self.spirits[p].energy = self.spirits[p].energy + self.growth_energy + data.panels[self.spirits[p].panel].energy[self.spirits[p].top]
+            self.spirits[p].stage = 1
+            self.growth_player = -1
+
+    fun settle(Catalog data):
+        if self.damage_left > 0 and self.invader_count(self.damage_land) == 0:
+            self.damage_left = 0
+        if self.cascade >= 0 or self.damage_left > 0 or self.gain_player >= 0:
+            return
+        if self.ravage_land >= 0:
+            self.ravage_land = -1
+            self.damage_land = -1
+            self.check_end()
+        let proceed = true
+        while self.power_player >= 0 and proceed and self.result == 0:
+            if self.effect_index >= self.effects.size():
+                self.power_player = -1
+                self.active_card = -1
+                self.effects.clear()
+                self.check_end()
+                proceed = false
+            else:
+                let e = self.effects[self.effect_index]
+                if self.effect_left == -1:
+                    self.effect_left = e.amount
+                if self.effect_left == 0:
+                    self.effect_index = self.effect_index + 1
+                    self.effect_left = -1
+                else:
+                    let target = self.power_target
+                    let player = self.power_player
+                    if e.kind == 0:
+                        self.damage_land = target
+                        self.damage_left = self.effect_left
+                        self.effect_left = 0
+                        if self.invader_count(target) > 0:
+                            proceed = false
+                        else:
+                            self.damage_left = 0
+                    else:
+                        if e.kind == 1 or e.kind == 2 or e.kind == 3 or e.kind == 7 or e.kind == 8:
+                            if self.effect_available(e):
+                                proceed = false
+                            else:
+                                self.effect_left = 0
+                        else:
+                            if e.kind == 4:
+                                self.lands[target].defense = self.lands[target].defense + self.effect_left
+                            if e.kind == 5:
+                                self.generate_fear(self.effect_left)
+                            if e.kind == 6:
+                                let n = minimum(self.lands[target].blight, self.effect_left)
+                                self.lands[target].blight = self.lands[target].blight - n
+                                self.blight_pool = self.blight_pool + n
+                            if e.kind == 9:
+                                let n = 0
+                                while n < self.effect_left:
+                                    self.add(target, e.pieces, -1)
+                                    n = n + 1
+                            if e.kind == 10:
+                                self.spirits[target].energy = self.spirits[target].energy + self.effect_left
+                            if e.kind == 11:
+                                self.gain_player = target
+                                self.gain_deck = -1
+                                self.draw_count = 0
+                                proceed = false
+                            if e.kind == 12 and !self.repeating:
+                                self.repeat_player = target
+                                self.repeat_remaining = self.effect_left
+                                self.repeat_speed = self.phase
+                            if e.kind == 13:
+                                self.spirits[target].fast_bonus = self.spirits[target].fast_bonus + self.effect_left
+                            if e.kind == 14:
+                                self.spirits[target].range_bonus = self.spirits[target].range_bonus + self.effect_left
+                            if e.kind == 15 and self.lands[target].skip % 2 == 0:
+                                self.lands[target].skip = self.lands[target].skip + 1
+                            if e.kind == 16 and (self.lands[target].skip / 2) % 2 == 0:
+                                self.lands[target].skip = self.lands[target].skip + 2
+                            if e.kind == 17 and (self.lands[target].skip / 4) % 2 == 0:
+                                self.lands[target].skip = self.lands[target].skip + 4
+                            if e.kind == 18:
+                                self.lands[target].skip = 7
+                            if e.kind == 19:
+                                self.lands[target].dahan_health = self.lands[target].dahan_health + self.effect_left
+                            if e.kind == 20:
+                                let i = 0
+                                while i < 90:
+                                    if self.owner[i] == target and self.card_state[i] == 2:
+                                        self.card_state[i] = 0
+                                    i = i + 1
+                            self.effect_left = 0
+        self.finish_growth(data)
+
+    fun setup_board(Int player, Int board, Catalog data):
+        self.boards[player] = board
+        let i = 0
+        while i < 8:
+            let land = player * 8 + i
+            self.lands[land].terrain = data.boards[board].terrain[i]
+            self.lands[land].coastal = i < 3
+            self.lands[land].blight = data.boards[board].blight[i]
+            let j = 0
+            while j < data.boards[board].dahan[i]:
+                self.add(land, 3, -1)
+                j = j + 1
+            j = 0
+            while j < data.boards[board].towns[i]:
+                self.add(land, 1, -1)
+                j = j + 1
+            j = 0
+            while j < data.boards[board].cities[i]:
+                self.add(land, 2, -1)
+                j = j + 1
+            j = 0
+            while j < 8:
+                self.adjacent[land * 16 + player * 8 + j] = data.boards[board].adjacent[i * 8 + j]
+                j = j + 1
+            i = i + 1
+        self.adjacent[7 * 16 + 8] = true
+        self.adjacent[8 * 16 + 7] = true
+
+    fun setup_spirit(Int player, Int panel, Int land, Catalog data):
+        self.spirits[player].panel = panel
+        let i = 0
+        while i < data.panels[panel].starting:
+            self.add(land, 4, player)
+            i = i + 1
+        i = 0
+        while i < 4:
+            self.owner[panel * 4 + i] = player
+            i = i + 1
+
+    fun clear_turn():
+        let i = 0
+        while i < 90:
+            if self.card_state[i] == 1:
+                self.card_state[i] = 2
+            self.used[i] = false
+            self.made_fast[i] = false
+            i = i + 1
+        i = 0
+        while i < 16:
+            self.lands[i].defense = 0
+            self.lands[i].dahan_health = 0
+            self.lands[i].skip = 0
+            self.lands[i].acted = false
+            i = i + 1
+        i = 0
+        while i < self.pieces.size():
+            self.pieces[i].damage = 0
+            i = i + 1
+        i = 0
+        while i < 2:
+            self.spirits[i].stage = 0
+            self.spirits[i].played = 0
+            self.spirits[i].fast_used = 0
+            self.spirits[i].range_bonus = 0
+            self.spirits[i].fast_bonus = 0
+            self.spirits[i].innate_used = false
+            self.spirits[i].reclaim_used = false
+            let j = 0
+            while j < 8:
+                self.spirits[i].elements[j] = 0
+                j = j + 1
+            i = i + 1
+        self.repeat_player = -1
+        self.repeat_remaining = 0
+        self.repeating = false
+        self.round = self.round + 1
+        self.phase = 1
+
+fun valid_player(Int p) -> Bool:
+    return p >= 0 and p < 2
+
+fun valid_land(Int land) -> Bool:
+    return land >= 0 and land < 16
+
+fun valid_card(Int c) -> Bool:
+    return c >= 0 and c < 90
+
+@classes
+act play() -> Game:
+    frm s : State
+    frm data : Catalog
+    while s.result == 0:
+        actions:
+            act choose_board(Int player, Int board) { s.phase == 0 and valid_player(player) and board >= 0 and board < 4 and s.boards[player] == -1 and s.boards[1 - player] != board }
+                s.setup_board(player, board, data)
+            act choose_spirit(Int player, Int panel, Int land) { s.phase == 0 and valid_player(player) and panel >= 0 and panel < 8 and valid_land(land) and s.boards[player] >= 0 and s.spirits[player].panel == -1 and s.spirits[1 - player].panel != panel and land / 8 == player and s.lands[land].terrain == data.panels[panel].starting_terrain }
+                s.setup_spirit(player, panel, land, data)
+            act choose_blight(Int card) { s.phase == 0 and s.blight_card == -1 and card >= 0 and card < 2 }
+                s.blight_card = card
+                s.blight_pool = data.healthy_blight[card]
+            act choose_fear(Int card) { s.phase == 0 and s.fear_selected_count < 9 and card >= 0 and card < 15 and !s.fear_selected[card] }
+                s.fears[s.fear_selected_count] = card
+                s.fear_selected_count = s.fear_selected_count + 1
+                s.fear_selected[card] = true
+            act choose_invader(Int card) { s.phase == 0 and s.invader_selected_count < 12 and card >= 0 and card < 15 and !s.invader_selected[card] and ((s.invader_selected_count < 3 and card < 4) or (s.invader_selected_count >= 3 and s.invader_selected_count < 7 and card >= 4 and card < 9) or (s.invader_selected_count >= 7 and card >= 9)) }
+                s.invaders[s.invader_selected_count] = card
+                s.invader_selected_count = s.invader_selected_count + 1
+                s.invader_selected[card] = true
+            act start() { s.phase == 0 and s.spirits[0].panel >= 0 and s.spirits[1].panel >= 0 and s.blight_card >= 0 and s.fear_selected_count == 9 and s.invader_selected_count == 12 }
+                s.explore_card(s.invaders[0], data)
+                s.build = s.invaders[0]
+                s.deck_index = 1
+                s.phase = 1
+                s.check_end()
+            act grow(Int player, Int option) { s.phase == 1 and !s.busy() and valid_player(player) and s.spirits[player].stage == 0 and option >= 0 and option < 4 }
+                # ASSUMPTION: pp.6,14 step 3: unspecified panel growth groups
+                # use individual common growth options, keeping all four in play.
+                s.growth_player = player
+                s.growth_adds = 0
+                s.growth_power = 0
+                s.growth_energy = 0
+                s.growth_range = 2
+                if option == 0:
+                    let i = 0
+                    while i < 90:
+                        if s.owner[i] == player and s.card_state[i] == 2:
+                            s.card_state[i] = 0
+                        i = i + 1
+                if option == 1:
+                    s.growth_adds = 1
+                if option == 2:
+                    s.growth_power = 1
+                    s.gain_player = player
+                    s.gain_deck = -1
+                    s.draw_count = 0
+                if option == 3:
+                    s.growth_energy = 2
+                s.settle(data)
+            act add_presence(Int land, Int track, Int reposition) { s.growth_player >= 0 and s.growth_adds > 0 and s.gain_player == -1 and valid_land(land) and s.in_range(s.growth_player, land, s.growth_range, 0) and track >= 0 and track < 2 and ((reposition == -1 and ((track == 0 and s.spirits[s.growth_player].top + 1 < data.panels[s.spirits[s.growth_player].panel].energy_size) or (track == 1 and s.spirits[s.growth_player].bottom + 1 < data.panels[s.spirits[s.growth_player].panel].plays_size))) or (reposition >= 0 and reposition < s.pieces.size() and s.pieces[reposition].land >= 0 and s.pieces[reposition].kind == 4 and s.pieces[reposition].owner == s.growth_player)) }
+                if reposition == -1:
+                    s.add(land, 4, s.growth_player)
+                    if track == 0:
+                        s.spirits[s.growth_player].top = s.spirits[s.growth_player].top + 1
+                    else:
+                        s.spirits[s.growth_player].bottom = s.spirits[s.growth_player].bottom + 1
+                else:
+                    s.pieces[reposition].land = land
+                s.growth_adds = s.growth_adds - 1
+                s.settle(data)
+            act play_card(Int player, Int card) { s.phase == 1 and !s.busy() and valid_player(player) and valid_card(card) and s.spirits[player].stage == 1 and s.owner[card] == player and s.card_state[card] == 0 and s.spirits[player].played < data.panels[s.spirits[player].panel].plays[s.spirits[player].bottom] and s.spirits[player].energy >= data.powers[card].cost }
+                s.card_state[card] = 1
+                s.spirits[player].energy = s.spirits[player].energy - data.powers[card].cost
+                s.spirits[player].played = s.spirits[player].played + 1
+                let i = 0
+                while i < 8:
+                    s.spirits[player].elements[i] = s.spirits[player].elements[i] + data.powers[card].elements[i]
+                    i = i + 1
+            act ready(Int player) { s.phase == 1 and !s.busy() and valid_player(player) and s.spirits[player].stage == 1 }
+                s.spirits[player].stage = 2
+                if s.spirits[0].stage == 2 and s.spirits[1].stage == 2:
+                    s.phase = 2
+            act use_power(Int player, Int card, Int target) { (s.phase == 2 or s.phase == 7) and !s.busy() and valid_player(player) and valid_card(card) and s.owner[card] == player and s.card_state[card] == 1 and !s.used[card] and ((s.phase == 2 and (data.powers[card].speed == 0 or s.made_fast[card])) or (s.phase == 7 and data.powers[card].speed == 1 and !s.made_fast[card])) and s.target_ok(data.powers[card], player, target) }
+                s.used[card] = true
+                s.repeating = false
+                s.begin_effects(player, target, data.powers[card], card)
+                s.settle(data)
+            act make_fast(Int player, Int card) { s.phase == 2 and !s.busy() and valid_player(player) and valid_card(card) and s.owner[card] == player and s.card_state[card] == 1 and !s.used[card] and !s.made_fast[card] and data.powers[card].speed == 1 and s.spirits[player].fast_used < s.spirits[player].fast_bonus + s.spirits[player].elements[3] }
+                s.made_fast[card] = true
+                s.spirits[player].fast_used = s.spirits[player].fast_used + 1
+            act innate(Int player, Int target) { (s.phase == 2 or s.phase == 7) and !s.busy() and valid_player(player) and valid_land(target) and !s.spirits[player].innate_used and s.spirits[player].elements[data.panels[s.spirits[player].panel].innate_element] >= data.panels[s.spirits[player].panel].innate_threshold and ((s.phase == 2 and data.panels[s.spirits[player].panel].innate_speed == 0) or (s.phase == 7 and data.panels[s.spirits[player].panel].innate_speed == 1)) and s.in_range(player, target, data.panels[s.spirits[player].panel].innate_range, 0) }
+                let power : Power
+                power.effects.append(effect(data.panels[s.spirits[player].panel].innate_kind, data.panels[s.spirits[player].panel].innate_amount, 7))
+                s.spirits[player].innate_used = true
+                s.repeating = false
+                s.begin_effects(player, target, power, -1)
+                s.settle(data)
+            act repeat_power(Int card, Int target) { (s.phase == 2 or s.phase == 7) and !s.busy() and s.repeat_remaining > 0 and s.repeat_speed == s.phase and valid_card(card) and s.owner[card] == s.repeat_player and s.card_state[card] == 1 and ((s.phase == 2 and (data.powers[card].speed == 0 or s.made_fast[card])) or (s.phase == 7 and data.powers[card].speed == 1 and !s.made_fast[card])) and s.target_ok(data.powers[card], s.repeat_player, target) }
+                s.repeat_remaining = s.repeat_remaining - 1
+                s.repeating = true
+                s.begin_effects(s.repeat_player, target, data.powers[card], card)
+                s.settle(data)
+            act allocate_damage(Int piece, Int amount) { s.damage_left > 0 and s.cascade == -1 and piece >= 0 and piece < s.pieces.size() and s.pieces[piece].land == s.damage_land and s.pieces[piece].kind < 3 and amount > 0 and amount <= s.damage_left and amount <= s.health(piece) - s.pieces[piece].damage }
+                s.hit(piece, amount)
+                s.damage_left = s.damage_left - amount
+                s.settle(data)
+            act cascade_blight(Int land) { s.cascade >= 0 and valid_land(land) and s.adjacent[s.cascade * 16 + land] }
+                s.blight(land, data)
+                s.settle(data)
+            act choose_piece(Int piece, Int destination) { s.power_player >= 0 and s.cascade == -1 and s.damage_left == 0 and s.gain_player == -1 and s.effect_index < s.effects.size() and s.effect_left > 0 and piece >= 0 and piece < s.pieces.size() and ((s.effects[s.effect_index].kind == 7 and s.pieces[piece].land >= 0 and s.adjacent[s.pieces[piece].land * 16 + s.power_target] and s.eligible_piece(piece, s.effects[s.effect_index].pieces, s.pieces[piece].land)) or ((s.effects[s.effect_index].kind == 1 or s.effects[s.effect_index].kind == 2 or s.effects[s.effect_index].kind == 3 or s.effects[s.effect_index].kind == 8) and s.eligible_piece(piece, s.effects[s.effect_index].pieces, s.power_target))) and (s.effects[s.effect_index].kind != 8 or (valid_land(destination) and s.adjacent[s.power_target * 16 + destination])) }
+                let e = s.effects[s.effect_index]
+                if e.kind == 1 or e.kind == 2:
+                    s.remove_piece(piece, e.kind == 1)
+                if e.kind == 3:
+                    s.pieces[piece].kind = e.replacement
+                    if s.pieces[piece].damage >= s.health(piece):
+                        s.remove_piece(piece, true)
+                if e.kind == 7:
+                    s.pieces[piece].land = s.power_target
+                if e.kind == 8:
+                    s.pieces[piece].land = destination
+                s.effect_left = s.effect_left - 1
+                s.settle(data)
+            act stop_optional() { s.power_player >= 0 and s.gain_player == -1 and s.damage_left == 0 and s.cascade == -1 and s.effect_index < s.effects.size() and s.effects[s.effect_index].optional }
+                s.effect_left = 0
+                s.settle(data)
+            act gain_deck(Int deck) { s.gain_player >= 0 and s.gain_deck == -1 and deck >= 0 and deck < 2 }
+                s.gain_deck = deck
+            act draw_power(Int card) { s.gain_player >= 0 and s.gain_deck >= 0 and s.draw_count < 4 and card >= 32 and card < 90 and ((s.gain_deck == 0 and card < 68) or (s.gain_deck == 1 and card >= 68)) and s.owner[card] == -1 and s.card_state[card] == 0 }
+                s.drawn[s.draw_count] = card
+                s.draw_count = s.draw_count + 1
+                s.card_state[card] = 3
+            act reshuffle() { s.gain_player >= 0 and s.gain_deck >= 0 and s.draw_count < 4 }
+                # ASSUMPTION: p.18 step 3: when fewer than four cards remain
+                # after reshuffling, offer all remaining cards; do not stall.
+                let i = 32
+                while i < 90:
+                    if s.owner[i] == -1 and s.card_state[i] == 2 and ((s.gain_deck == 0 and i < 68) or (s.gain_deck == 1 and i >= 68)):
+                        s.card_state[i] = 0
+                    i = i + 1
+            act keep_power(Int index) { s.gain_player >= 0 and s.draw_count == 4 and index >= 0 and index < 4 }
+                let card = s.drawn[index]
+                s.owner[card] = s.gain_player
+                let i = 0
+                while i < 4:
+                    s.card_state[s.drawn[i]] = 2
+                    i = i + 1
+                s.card_state[card] = 0
+                if s.gain_deck == 1:
+                    s.must_forget = true
+                else:
+                    if s.growth_player >= 0:
+                        s.growth_power = 0
+                    s.gain_player = -1
+                s.settle(data)
+            act forget(Int card) { s.gain_player >= 0 and s.must_forget and valid_card(card) and s.owner[card] == s.gain_player }
+                if s.card_state[card] == 1:
+                    let i = 0
+                    while i < 8:
+                        s.spirits[s.gain_player].elements[i] = s.spirits[s.gain_player].elements[i] - data.powers[card].elements[i]
+                        i = i + 1
+                s.owner[card] = -1
+                s.card_state[card] = 2
+                s.must_forget = false
+                if s.growth_player >= 0:
+                    s.growth_power = 0
+                s.gain_player = -1
+                s.settle(data)
+            act finish_fast() { s.phase == 2 and !s.busy() }
+                s.phase = 3
+                if s.blighted:
+                    s.destroy_player = 0
+            act destroy_presence(Int piece) { s.phase == 3 and s.destroy_player >= 0 and piece >= 0 and piece < s.pieces.size() and s.pieces[piece].land >= 0 and s.pieces[piece].kind == 4 and s.pieces[piece].owner == s.destroy_player }
+                s.remove_piece(piece, true)
+                s.destroy_player = s.destroy_player + 1
+                s.check_end()
+                if s.destroy_player == 2:
+                    s.destroy_player = -1
+            act begin_fear() { s.phase == 3 and !s.busy() }
+                s.phase = 4
+                s.fear_player = 0
+            act fear_effect(Int target, Int piece) { s.phase == 4 and !s.busy() and s.resolved_fear < s.earned and valid_land(target) and (data.fear_kind[s.fears[s.resolved_fear]] != 0 or (piece >= 0 and piece < s.pieces.size() and s.pieces[piece].land == target and s.pieces[piece].kind < 3)) }
+                let card = s.fears[s.resolved_fear]
+                if data.fear_kind[card] == 0:
+                    s.remove_piece(piece, false)
+                if data.fear_kind[card] == 1:
+                    s.lands[target].defense = s.lands[target].defense + data.fear_amount[card]
+                if data.fear_kind[card] == 2:
+                    s.generate_fear(data.fear_amount[card])
+                s.fear_player = s.fear_player + 1
+                if s.fear_player == 2:
+                    s.fear_player = 0
+                    s.resolved_fear = s.resolved_fear + 1
+                s.check_end()
+            act begin_ravage() { s.phase == 4 and !s.busy() and s.resolved_fear == s.earned }
+                s.phase = 5
+            act ravage_land(Int land) { s.phase == 5 and !s.busy() and valid_land(land) and !s.lands[land].acted and s.matches(s.ravage, land, data) }
+                s.ravage_start(land, data)
+                s.settle(data)
+            act begin_build() { s.phase == 5 and !s.busy() }
+                # Lands not selected above are resolved here in numeric order.
+                let i = 0
+                while i < 16:
+                    if !s.lands[i].acted and s.matches(s.ravage, i, data):
+                        s.ravage_start(i, data)
+                    i = i + 1
+                s.phase = 6
+                s.settle(data)
+            act build_and_explore() { s.phase == 6 and !s.busy() }
+                let i = 0
+                while i < 16:
+                    if s.matches(s.build, i, data):
+                        s.build_land(i)
+                    i = i + 1
+                if s.deck_index == 12:
+                    s.lose_pending = true
+                    s.check_end()
+                else:
+                    s.explore = s.invaders[s.deck_index]
+                    s.deck_index = s.deck_index + 1
+                    s.explore_card(s.explore, data)
+                    s.ravage = s.build
+                    s.build = s.explore
+                    s.explore = -1
+                    s.phase = 7
+                    s.check_end()
+            act finish_slow() { s.phase == 7 and !s.busy() }
+                s.clear_turn()

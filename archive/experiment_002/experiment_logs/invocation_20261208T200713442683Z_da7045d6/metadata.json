@@ -1,0 +1,43 @@
+{
+  "arguments": [
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project/game_fuzz.rl",
+    "-i",
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project",
+    "-g",
+    "--fuzzer",
+    "--compile",
+    "--ir"
+  ],
+  "cwd": "/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project",
+  "duration_ms": 1180,
+  "exit_code": 0,
+  "experiment_id": "experiment_002",
+  "experiment_id_issue": null,
+  "extra_inputs": [],
+  "finished_at": "2026-12-08T20:07:14.625622Z",
+  "include_dirs_outside_project": [],
+  "invocation_id": "invocation_20261208T200713442683Z_da7045d6",
+  "logging_complete": true,
+  "logging_errors": [],
+  "parent_cmdline": [
+    "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/cmake",
+    "-DMODE=ir",
+    "-DRLC=/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project/build_cmake/rlc-monitored",
+    "-DSOURCE=/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project/game_fuzz.rl",
+    "-DINCLUDE_DIR=/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project",
+    "-DOUTPUT=/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project/build_cmake/temp/fuzzer/game.raw.ll",
+    "-P",
+    "/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project/cmake/rulebook_game.cmake"
+  ],
+  "pid": 11,
+  "ppid": 10,
+  "project_root": "/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project",
+  "project_snapshot_id": "2986f660bf73a18b83f8222ac90d1b75c070d6487fbf6ca68d50dd4a0a3e9226",
+  "real_rlc": "/home/bingxunding/miniforge3/envs/rulebook_linux/bin/rlc",
+  "started_at": "2026-12-08T20:07:13.442683Z",
+  "status": "success",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_size_bytes": 0,
+  "stdout_sha256": "19c1c77d0c7e135198858699023e23dce606050fe6dbc4152bf2b997556e752d",
+  "stdout_size_bytes": 4442454
+}

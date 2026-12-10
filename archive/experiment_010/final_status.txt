@@ -1,0 +1,22 @@
+finish_experiment.py result for experiment_010
+OK       9.1    diff printed nothing
+OK       9.2    cmp printed nothing and returned 0 for all three files
+OK       9.3    10 files, listed above
+OK       9.3    the files are the source tree of AGENTS.md
+OK       10.1   project copied to V
+OK       10.1   no build directory with an old CMake cache was copied
+OK       10.2   CMake configuration finished
+OK       10.2   CMake printed 'RLC monitor: disabled'
+OK       10.2   verify_all passed
+OK       10.3   the experiment log (180 files, compared by SHA-256) and unassigned/ did not change during the verification
+OK       10.3   check: PASS
+OK       11.1   logs copied to A/experiment_logs
+OK       11.2.1 project copied to A/project
+OK       11.3.1 monitor_check.txt saved (check: PASS)
+OK       11.3.2 LastTest.log saved as independent_verification.log
+OK       11.3.2 the output of the verification saved as independent_verification_console.log
+OK       11.4   the archive has input_reference, rules_sha256.txt, experiment_logs, project, monitor_check.txt
+OK       11.4.1 diff printed nothing
+OK       11.4.2 diff printed nothing
+OK       11.4.3 every file in rules_sha256.txt has its recorded SHA-256
+Final state: VALID

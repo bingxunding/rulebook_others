@@ -1,0 +1,10 @@
+RLC monitor check for experiment_001: FAIL
+  log directory: /home/bingxunding/rulebook_experiments/logs
+  workspace:     /home/bingxunding/rulebook_experiments/workspaces/experiment_001
+  CMake caches:  none
+  invocations:   0
+  by status:     none
+  by call site:  none
+Failures:
+  - no CMakeCache.txt found under /home/bingxunding/rulebook_experiments/workspaces/experiment_001
+  - the experiment has no invocation records

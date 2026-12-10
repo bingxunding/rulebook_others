@@ -1,0 +1,1561 @@
+# Medical Breakthrough and pavilion terminal fixture; hand derived.
+begin_action {player: 0, slot: 4, boost: 0, copies: 0, alternative: false}
+sponsor_card {card: 133, cell: 0, rotation: 0}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 4, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 3, boost: 0, copies: 0, alternative: false}
+build_tile {kind: 7, cell: 3, rotation: 0}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 1, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+discard_hand {player: 1, card: 144}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+effect {option: 1, target: 0, value: 0}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+effect {option: 0, target: 0, value: 0}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+effect {option: 0, target: 0, value: 0}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+discard_final {player: 0, card: 1}
+discard_final {player: 1, card: 3}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+income {}
+income {}
+begin_action {player: 0, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}
+begin_action {player: 1, slot: 0, boost: 0, copies: 0, alternative: false}
+sponsor_money {}
+end_action {}
+end_turn {}

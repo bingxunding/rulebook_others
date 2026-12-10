@@ -1,0 +1,2 @@
+3117492183ae3349ff33f54eae3351737a2f8cb430cacf1b0e8683885d810604  source_template/input/Gaia_Project_Automa_rules_EN_Web.pdf
+3d3202b1783227e219203d88ec97e92e1a663bcc9a1af516641fe6a013ec2a26  source_template/input/Gaia-Project-Rules-CG.0609sm2_1.pdf

@@ -1,0 +1,3 @@
+game.rl:508:21: error: Could not find matching function points(State,Int,Int)
+                self.points(self.current, points)
+                    ^

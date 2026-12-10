@@ -1,0 +1,3 @@
+game.rl:623:28: error: Could not find matching function direct(State,Int,Int)
+                    if self.direct(i, c):
+                           ^

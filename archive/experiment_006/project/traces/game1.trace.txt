@@ -1,0 +1,1216 @@
+choose_animals {a: 5, b: 0}
+shuffle_card {c: 0}
+shuffle_card {c: 1}
+shuffle_card {c: 2}
+shuffle_card {c: 3}
+shuffle_card {c: 4}
+shuffle_card {c: 5}
+shuffle_card {c: 6}
+shuffle_card {c: 7}
+shuffle_card {c: 8}
+shuffle_card {c: 9}
+shuffle_card {c: 10}
+shuffle_card {c: 11}
+shuffle_card {c: 12}
+shuffle_card {c: 14}
+shuffle_card {c: 15}
+shuffle_card {c: 16}
+shuffle_card {c: 17}
+shuffle_card {c: 18}
+shuffle_card {c: 19}
+shuffle_card {c: 20}
+shuffle_card {c: 21}
+shuffle_card {c: 22}
+shuffle_card {c: 23}
+shuffle_card {c: 24}
+shuffle_card {c: 25}
+shuffle_tile {terrain: 1}
+shuffle_tile {terrain: 2}
+shuffle_tile {terrain: 3}
+shuffle_tile {terrain: 4}
+shuffle_tile {terrain: 5}
+shuffle_tile {terrain: 6}
+shuffle_tile {terrain: 7}
+shuffle_tile {terrain: 1}
+shuffle_tile {terrain: 2}
+shuffle_tile {terrain: 3}
+shuffle_tile {terrain: 4}
+shuffle_tile {terrain: 5}
+shuffle_tile {terrain: 6}
+shuffle_tile {terrain: 7}
+shuffle_tile {terrain: 1}
+shuffle_tile {terrain: 2}
+shuffle_tile {terrain: 3}
+shuffle_tile {terrain: 4}
+shuffle_tile {terrain: 5}
+shuffle_tile {terrain: 6}
+shuffle_tile {terrain: 7}
+shuffle_tile {terrain: 1}
+shuffle_tile {terrain: 2}
+shuffle_tile {terrain: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 1, card 0
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 0}
+card_element {t: 1, x: -1, y: -5, e: 3}
+aquatic_species {t: 1}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 2, card 1
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 1}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 3, card 2
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 2}
+card_kill {t: 1, victim: 0}
+card_kill {t: 2, victim: 0}
+card_kill {t: 3, victim: 1}
+card_kill {t: 4, victim: 1}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 4, card 3
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 3}
+card_target {t: 6}
+blight {d: 11}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 5, card 4
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 4}
+card_target {t: 0}
+card_kill {t: 1, victim: 0}
+card_kill {t: 2, victim: 0}
+card_kill {t: 3, victim: 0}
+card_kill {t: 4, victim: 1}
+card_kill {t: 5, victim: 1}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 6, card 5
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 0}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 7, card 6
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 1}
+disease_unaffected {}
+disease_unaffected {}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 8, card 7
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 2}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 9, card 8
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 3}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 10, card 9
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 4}
+fecundity {t: 2}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 11, card 10
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 0}
+card_target {t: 2}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 12, card 11
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 1}
+card_element {t: 6, x: -3, y: 1, e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 13, card 12
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 2}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 14, card 14
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 3}
+ice_sheet {t: 5}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 15, card 15
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 4}
+immigrant_empty {}
+immigrant_species {t: 2}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 16, card 16
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 0}
+instinct {s: 40}
+forfeit {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 17, card 17
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+dominate {t: 2}
+select_card {slot: 1}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 18, card 18
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 2}
+card_target {t: 0}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 19, card 19
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 3}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 20, card 20
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 4}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 21, card 21
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 0}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 22, card 22
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 1}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 23, card 23
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+place {s: 21}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 2}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 24, card 24
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+place {s: 21}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 3}
+card_done {}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 25, card 25
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+place {s: 21}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 4}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+draw_element {e: 3}
+# Turn 26, card 13
+place {s: 36}
+place {s: 1}
+place {s: 2}
+place {s: 3}
+place {s: 4}
+place {s: 5}
+place {s: 6}
+place {s: 7}
+place {s: 8}
+place {s: 9}
+place {s: 14}
+place {s: 15}
+place {s: 16}
+place {s: 17}
+place {s: 18}
+place {s: 19}
+place {s: 20}
+place {s: 21}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+forfeit {}
+insect {t: 2}
+forfeit {}
+forfeit {}
+dominate {t: 2}
+select_card {slot: 0}

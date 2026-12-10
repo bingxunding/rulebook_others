@@ -1,0 +1,3 @@
+game.rl:1863:13: error:  empty expression
+            # Setup is a fixed legal realization of the random draws. Swaps
+            ^

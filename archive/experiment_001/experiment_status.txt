@@ -1,0 +1,19 @@
+Game: Agricola
+Experiment ID: experiment_001
+Model: gpt-6.1-sol
+Reasoning effort: medium
+Generation protocol: heavy-placeholder-v1
+
+Generation status: BLOCKED
+Failure category: Missing Game Mechanics
+
+Blocking issues reported by Codex:
+1. Tavern: action and effect resolution undefined.
+2. Liquid Manure: benefit undefined.
+
+Compilation: NOT EXECUTED
+Verification: NOT EXECUTED
+Independent verification: NOT EXECUTED
+Compiler error analysis: NOT APPLICABLE
+
+Decision: Skip this game and continue with the next game.

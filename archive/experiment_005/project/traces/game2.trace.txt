@@ -1,0 +1,65 @@
+setup {choice: 5}
+setup {choice: 4}
+setup {choice: 3}
+setup {choice: 2}
+setup {choice: 1}
+setup {choice: 0}
+setup {choice: 0}
+setup {choice: 1}
+setup {choice: 2}
+setup {choice: 3}
+setup {choice: 4}
+setup {choice: 1}
+setup {choice: 13}
+setup {choice: 2}
+setup {choice: 4}
+setup {choice: 20}
+setup {choice: 9}
+setup {choice: 13}
+setup {choice: 0}
+setup {choice: 2}
+move {kind: 3, a: 2, b: 2, c: 0, d: 0}
+end_turn {}
+move {kind: 7, a: 1, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 3, a: 2, b: 3, c: 0, d: 0}
+resolve {kind: 2, a: 0, b: 0, c: 0}
+end_turn {}
+move {kind: 7, a: 0, b: 0, c: 0, d: 0}
+end_turn {}
+cleanup {}
+cleanup {}
+move {kind: 7, a: 2, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 4, a: 0, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 3, a: 9, b: 2, c: 0, d: 0}
+end_turn {}
+move {kind: 7, a: 1, b: 0, c: 0, d: 0}
+end_turn {}
+cleanup {}
+cleanup {}
+move {kind: 7, a: 0, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 1, a: 0, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 7, a: 2, b: 0, c: 0, d: 0}
+end_turn {}
+cleanup {}
+cleanup {}
+move {kind: 7, a: 1, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 7, a: 0, b: 0, c: 0, d: 0}
+end_turn {}
+cleanup {}
+cleanup {}
+move {kind: 7, a: 2, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 7, a: 1, b: 0, c: 0, d: 0}
+end_turn {}
+cleanup {}
+cleanup {}
+move {kind: 7, a: -1, b: 0, c: 0, d: 0}
+end_turn {}
+move {kind: 7, a: -1, b: 0, c: 0, d: 0}
+end_turn {}

@@ -1,0 +1,3 @@
+/home/bingxunding/rulebook_experiments/workspaces/experiment_002/project/game_main.rl:19:9: error: Unexpected token: 'KeywordActions', expected 'Identifier'
+    let actions = 0
+        ^

@@ -1,0 +1,265 @@
+choose_artist {variant: 0}
+choose_artist {variant: 0}
+choose_artist {variant: 0}
+choose_artist {variant: 0}
+choose_artist {variant: 0}
+choose_artist {variant: 0}
+choose_artist {variant: 0}
+choose_artist {variant: 0}
+first_artist {artist: 0}
+choose_bonus {bonus: 1}
+choose_bonus {bonus: 0}
+choose_bonus {bonus: 2}
+choose_bonus {bonus: 3}
+choose_bonus {bonus: 4}
+choose_bonus {bonus: 5}
+choose_bonus {bonus: 6}
+arrange_work {work: 0}
+arrange_work {work: 3}
+arrange_work {work: 6}
+arrange_work {work: 2}
+arrange_work {work: 5}
+arrange_work {work: 1}
+arrange_work {work: 4}
+arrange_work {work: 7}
+arrange_work {work: 8}
+arrange_work {work: 11}
+arrange_work {work: 14}
+arrange_work {work: 10}
+arrange_work {work: 13}
+arrange_work {work: 9}
+arrange_work {work: 12}
+arrange_work {work: 15}
+arrange_work {work: 16}
+arrange_work {work: 17}
+arrange_work {work: 18}
+arrange_work {work: 19}
+arrange_work {work: 20}
+arrange_work {work: 21}
+arrange_work {work: 22}
+arrange_work {work: 23}
+arrange_work {work: 24}
+arrange_work {work: 26}
+arrange_work {work: 25}
+arrange_work {work: 27}
+arrange_work {work: 28}
+arrange_work {work: 29}
+arrange_work {work: 30}
+arrange_work {work: 31}
+choose_reputation {tile: 0}
+choose_reputation {tile: 1}
+choose_reputation {tile: 2}
+choose_reputation {tile: 3}
+choose_reputation {tile: 4}
+choose_reputation {tile: 5}
+choose_reputation {tile: 6}
+choose_reputation {tile: 7}
+choose_reputation {tile: 8}
+choose_reputation {tile: 9}
+choose_reputation {tile: 10}
+choose_reputation {tile: 11}
+arrange_contract {card: 5}
+arrange_contract {card: 1}
+arrange_contract {card: 0}
+arrange_contract {card: 2}
+arrange_contract {card: 3}
+arrange_contract {card: 4}
+arrange_contract {card: 6}
+arrange_contract {card: 7}
+arrange_contract {card: 8}
+arrange_contract {card: 9}
+arrange_contract {card: 10}
+arrange_contract {card: 11}
+arrange_contract {card: 12}
+arrange_contract {card: 13}
+arrange_contract {card: 14}
+arrange_contract {card: 15}
+arrange_contract {card: 16}
+arrange_contract {card: 17}
+arrange_contract {card: 18}
+arrange_contract {card: 19}
+choose_objective {card: 0}
+choose_objective {card: 1}
+choose_objective {card: 0}
+choose_objective {card: 1}
+starting_player {player: 0}
+draw_visitor {color: 0}
+draw_visitor {color: 0}
+draw_visitor {color: 0}
+draw_visitor {color: 1}
+draw_visitor {color: 1}
+draw_visitor {color: 1}
+draw_visitor {color: 0}
+draw_visitor {color: 0}
+draw_visitor {color: 0}
+draw_visitor {color: 1}
+draw_visitor {color: 1}
+draw_visitor {color: 1}
+draw_visitor {color: 2}
+draw_visitor {color: 2}
+draw_visitor {color: 0}
+draw_visitor {color: 1}
+draw_visitor {color: 2}
+draw_visitor {color: 2}
+choose_renowned {form: 0}
+initial_location {location: 2}
+initial_location {location: 3}
+# Turn 0: player 0 signs painting contract 5 and admits a Collector.
+move {destination: 1, leave_source: -1}
+sign {}
+take_contract {pile: 0, slot: 2}
+take_tickets {mask: 4, replacements: 0}
+begin_tickets {}
+visitor {color: 2, origin: 1}
+end_tickets {}
+end_turn {}
+# Turn 1: player 1 signs painting contract 1 and admits a Collector.
+move {destination: 1, leave_source: -1}
+sign {}
+take_contract {pile: 1, slot: 2}
+take_tickets {mask: 4, replacements: 0}
+begin_tickets {}
+visitor {color: 2, origin: 1}
+end_tickets {}
+end_turn {}
+skip_kicked {}
+# Turn 2: player 0 discovers the blue painter, commissioning at price 3.
+move {destination: 0, leave_source: -1}
+discover {artist: 2}
+take_tickets {mask: 3, replacements: 0}
+end_turn {}
+# Turn 3: player 1 buys painting 11: Fame 3+3+1+1=8, Influence 10->5.
+move {destination: 0, leave_source: -1}
+buy {artist: 2, coins: 0}
+fame {boosts: 1}
+take_tickets {mask: 7, replacements: 0}
+draw_visitor {color: 0}
+draw_visitor {color: 0}
+draw_visitor {color: 0}
+begin_tickets {}
+visitor {color: 0, origin: 0}
+end_tickets {}
+end_turn {}
+skip_kicked {}
+# Turn 4: player 0 buys commissioned painting 14: Fame 8+3+1+1=13.
+move {destination: 0, leave_source: -1}
+buy {artist: 2, coins: 0}
+fame {boosts: 1}
+take_tickets {mask: 7, replacements: 0}
+draw_visitor {color: 1}
+draw_visitor {color: 1}
+begin_tickets {}
+visitor {color: 0, origin: 0}
+end_tickets {}
+end_turn {}
+skip_kicked {}
+# Turn 5: player 1 sells painting 11 for 14, sending Collector to Plaza then Lobby.
+move {destination: 1, leave_source: -1}
+sell {slot: 0, contract: 2, visitor: 2, orientation: 2}
+begin_tickets {}
+visitor {color: 2, origin: 0}
+end_tickets {}
+end_turn {}
+# Turn 6: player 0 takes tile 2, gains 3 Influence and raises painter to 16 Fame.
+move {destination: 3, leave_source: -1}
+reputation {cell: 3, slot: 2, source: 0}
+bonus_fame {artist: 2, boosts: 0}
+send_lobby {color: 0}
+end_turn {}
+# Turn 7: player 1 pays 16 for painting 10; Fame 16+2+1=19. Bag empties.
+move {destination: 0, leave_source: -1}
+buy {artist: 2, coins: 0}
+fame {boosts: 1}
+take_tickets {mask: 6, replacements: 0}
+draw_visitor {color: 1}
+begin_tickets {}
+visitor {color: 2, origin: 1}
+visitor {color: 1, origin: 0}
+visitor {color: 1, origin: 1}
+end_tickets {}
+end_turn {}
+# Turn 8: player 0 buys photograph 3 for 4; Fame 4+3+1+1=9.
+move {destination: 0, leave_source: -1}
+buy {artist: 0, coins: 0}
+fame {boosts: 1}
+take_tickets {mask: 7, replacements: 0}
+begin_tickets {}
+visitor {color: 0, origin: 0}
+visitor {color: 0, origin: 1}
+visitor {color: 1, origin: 0}
+visitor {color: 1, origin: 1}
+end_tickets {}
+end_turn {}
+skip_kicked {}
+# Turn 9: player 1 bids 1 in cell 12, receiving 3 Influence and a white ticket.
+move {destination: 3, leave_source: -1}
+offer {cell: 12, source: 0}
+pay_offer {coins: 0}
+take_tickets {mask: 4, replacements: 0}
+end_turn {}
+# Turn 10: player 0 sells painting 14 for 20 and uses the flipped money bonus for 1.
+move {destination: 1, leave_source: -1}
+sell {slot: 0, contract: 2, visitor: 0, orientation: 2}
+use_contract {slot: 2, source: 0}
+end_turn {}
+# Turn 11: player 1 buys photograph 6 for 9; Fame 9+3+1+1=14.
+move {destination: 0, leave_source: -1}
+buy {artist: 0, coins: 0}
+fame {boosts: 1}
+take_tickets {mask: 7, replacements: 0}
+end_turn {}
+# Turn 12: player 0 hires the first unemployed Assistant for 1.
+move {destination: 2, leave_source: -1}
+hire {count: 1, coins: 0}
+end_turn {}
+# Turn 13: player 1 signs photograph contract 0 in the brown-ticket slot.
+move {destination: 1, leave_source: -1}
+sign {}
+take_contract {pile: 2, slot: 0}
+take_tickets {mask: 1, replacements: 0}
+end_turn {}
+# Turn 14: player 0 discovers sculptor 4; the party bonus adds 3 Influence.
+move {destination: 0, leave_source: -1}
+discover {artist: 4}
+end_turn {}
+# Turn 15: player 1 takes tile 6 and raises photographer from 14 to 17 Fame.
+move {destination: 3, leave_source: -1}
+reputation {cell: 9, slot: 2, source: 0}
+bonus_fame {artist: 0, boosts: 0}
+send_lobby {color: 0}
+end_turn {}
+# Turn 16: player 0 signs sculpture contract 2, receiving a brown ticket.
+move {destination: 1, leave_source: -1}
+sign {}
+take_contract {pile: 3, slot: 0}
+take_tickets {mask: 1, replacements: 0}
+end_turn {}
+# Turn 17: player 1 sells photograph 6 for 17, returning a VIP to the Plaza.
+move {destination: 1, leave_source: -1}
+sell {slot: 1, contract: 0, visitor: 1, orientation: 1}
+end_turn {}
+skip_kicked {}
+# Turn 18: player 0 buys photograph 2 for 17; Fame 17+2+1 reaches 19.
+move {destination: 0, leave_source: -1}
+buy {artist: 0, coins: 0}
+fame {boosts: 0}
+take_tickets {mask: 6, replacements: 0}
+end_turn {}
+# Turn 19: player 1 promotes a retired photographer. The triggering round finishes.
+move {destination: 2, leave_source: -1}
+promote {artist: 0}
+fame {boosts: 0}
+end_turn {}
+# Final turn, player 0: sign photograph contract 4 and receive pink ticket.
+move {destination: 1, leave_source: -1}
+sign {}
+take_contract {pile: 1, slot: 1}
+take_tickets {mask: 2, replacements: 0}
+end_turn {}
+# Final turn, player 1: sign digital contract 3. No Kicked-Out action in final round.
+move {destination: 1, leave_source: -1}
+sign {}
+take_contract {pile: 0, slot: 1}
+take_tickets {mask: 2, replacements: 0}
+end_turn {}
+auction {goal: 0}

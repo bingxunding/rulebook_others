@@ -1,0 +1,3 @@
+/home/bingxunding/rulebook_experiments/workspaces/experiment_005/project/game_main.rl:5:5: error: Could not find matching function print(Int)
+    print(g.state.stage)
+    ^

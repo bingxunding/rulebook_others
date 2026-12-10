@@ -1,0 +1,3 @@
+game.rl:1022:9: error:  empty expression
+        # comparing every used column is won by the Starting Player.
+        ^

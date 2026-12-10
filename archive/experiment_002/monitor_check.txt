@@ -1,0 +1,7 @@
+RLC monitor check for experiment_002: PASS
+  log directory: /home/bingxunding/rulebook_experiments/logs
+  workspace:     /home/bingxunding/rulebook_experiments/workspaces/experiment_002
+  CMake caches:  project/build_cmake/CMakeCache.txt
+  invocations:   35
+  by status:     success 32, failed 3
+  by call site:  game_build 9, fuzzer_ir 6, rlc_test 14, rlc_action 6

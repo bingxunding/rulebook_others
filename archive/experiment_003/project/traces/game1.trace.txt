@@ -1,0 +1,218 @@
+# Seven-turn construction ledger; see README for hand-derived accounting.
+choose_start {player: 0}
+shuffle_swap {index: 49}
+shuffle_swap {index: 48}
+shuffle_swap {index: 47}
+shuffle_swap {index: 46}
+shuffle_swap {index: 45}
+shuffle_swap {index: 44}
+shuffle_swap {index: 43}
+shuffle_swap {index: 42}
+shuffle_swap {index: 41}
+shuffle_swap {index: 40}
+shuffle_swap {index: 39}
+shuffle_swap {index: 38}
+shuffle_swap {index: 37}
+shuffle_swap {index: 36}
+shuffle_swap {index: 35}
+shuffle_swap {index: 34}
+shuffle_swap {index: 33}
+shuffle_swap {index: 32}
+shuffle_swap {index: 31}
+shuffle_swap {index: 30}
+shuffle_swap {index: 29}
+shuffle_swap {index: 28}
+shuffle_swap {index: 27}
+shuffle_swap {index: 26}
+shuffle_swap {index: 25}
+shuffle_swap {index: 24}
+shuffle_swap {index: 23}
+shuffle_swap {index: 22}
+shuffle_swap {index: 21}
+shuffle_swap {index: 20}
+shuffle_swap {index: 19}
+shuffle_swap {index: 18}
+shuffle_swap {index: 17}
+shuffle_swap {index: 16}
+shuffle_swap {index: 15}
+shuffle_swap {index: 14}
+shuffle_swap {index: 13}
+shuffle_swap {index: 12}
+shuffle_swap {index: 11}
+shuffle_swap {index: 10}
+shuffle_swap {index: 9}
+shuffle_swap {index: 8}
+shuffle_swap {index: 7}
+shuffle_swap {index: 6}
+shuffle_swap {index: 5}
+shuffle_swap {index: 4}
+shuffle_swap {index: 3}
+shuffle_swap {index: 2}
+shuffle_swap {index: 1}
+place_keep {clearing: 0}
+starting_building {clearing: 1}
+starting_building {clearing: 4}
+starting_building {clearing: 4}
+place_eyrie {clearing: 11}
+choose_initial_leader {leader: 0}
+finish_crafting {}
+end_daylight {}
+discard_excess {card: 9}
+discard_excess {card: 8}
+add_decree {card: 3, column: 0}
+finish_decree_additions {}
+finish_crafting {}
+decree_action {suit: 0, origin: 11, destination: 0, quantity: 1}
+enter_turmoil {}
+choose_new_leader {leader: 1}
+finish_crafting {}
+build {clearing: 2, kind: 1}
+spend_wood {clearing: 1}
+spend_wood {clearing: 1}
+end_daylight {}
+discard_excess {card: 17}
+discard_excess {card: 16}
+discard_excess {card: 15}
+discard_excess {card: 14}
+discard_excess {card: 13}
+discard_excess {card: 12}
+add_decree {card: 10, column: 0}
+finish_decree_additions {}
+finish_crafting {}
+decree_action {suit: 0, origin: 11, destination: 0, quantity: 1}
+enter_turmoil {}
+choose_new_leader {leader: 2}
+finish_crafting {}
+end_daylight {}
+discard_excess {card: 25}
+discard_excess {card: 24}
+discard_excess {card: 23}
+discard_excess {card: 22}
+discard_excess {card: 21}
+discard_excess {card: 20}
+add_decree {card: 11, column: 0}
+finish_decree_additions {}
+finish_crafting {}
+enter_turmoil {}
+choose_new_leader {leader: 3}
+discard_excess {card: 27}
+finish_crafting {}
+build {clearing: 2, kind: 1}
+spend_wood {clearing: 1}
+spend_wood {clearing: 1}
+spend_wood {clearing: 2}
+build {clearing: 5, kind: 1}
+spend_wood {clearing: 2}
+end_daylight {}
+discard_excess {card: 37}
+discard_excess {card: 36}
+discard_excess {card: 35}
+discard_excess {card: 34}
+discard_excess {card: 33}
+discard_excess {card: 32}
+discard_excess {card: 31}
+discard_excess {card: 30}
+discard_excess {card: 29}
+discard_excess {card: 28}
+add_decree {card: 18, column: 0}
+finish_decree_additions {}
+finish_crafting {}
+enter_turmoil {}
+choose_new_leader {leader: 0}
+discard_excess {card: 39}
+finish_crafting {}
+build {clearing: 5, kind: 1}
+spend_wood {clearing: 1}
+spend_wood {clearing: 2}
+end_daylight {}
+shuffle_swap {index: 29}
+shuffle_swap {index: 28}
+shuffle_swap {index: 27}
+shuffle_swap {index: 26}
+shuffle_swap {index: 25}
+shuffle_swap {index: 24}
+shuffle_swap {index: 23}
+shuffle_swap {index: 22}
+shuffle_swap {index: 21}
+shuffle_swap {index: 20}
+shuffle_swap {index: 19}
+shuffle_swap {index: 18}
+shuffle_swap {index: 17}
+shuffle_swap {index: 16}
+shuffle_swap {index: 15}
+shuffle_swap {index: 14}
+shuffle_swap {index: 13}
+shuffle_swap {index: 12}
+shuffle_swap {index: 11}
+shuffle_swap {index: 10}
+shuffle_swap {index: 9}
+shuffle_swap {index: 8}
+shuffle_swap {index: 7}
+shuffle_swap {index: 6}
+shuffle_swap {index: 5}
+shuffle_swap {index: 4}
+shuffle_swap {index: 3}
+shuffle_swap {index: 2}
+shuffle_swap {index: 1}
+discard_excess {card: 49}
+discard_excess {card: 48}
+discard_excess {card: 47}
+discard_excess {card: 46}
+discard_excess {card: 45}
+discard_excess {card: 44}
+discard_excess {card: 43}
+discard_excess {card: 42}
+discard_excess {card: 41}
+discard_excess {card: 40}
+discard_excess {card: 8}
+discard_excess {card: 7}
+add_decree {card: 19, column: 0}
+finish_decree_additions {}
+finish_crafting {}
+decree_action {suit: 0, origin: 11, destination: 0, quantity: 1}
+enter_turmoil {}
+choose_new_leader {leader: 1}
+discard_excess {card: 38}
+finish_crafting {}
+build {clearing: 5, kind: 1}
+spend_wood {clearing: 1}
+spend_wood {clearing: 2}
+spend_wood {clearing: 2}
+build {clearing: 6, kind: 0}
+spend_wood {clearing: 2}
+spend_wood {clearing: 5}
+end_daylight {}
+discard_excess {card: 29}
+discard_excess {card: 28}
+discard_excess {card: 27}
+discard_excess {card: 25}
+discard_excess {card: 24}
+discard_excess {card: 23}
+discard_excess {card: 22}
+discard_excess {card: 21}
+discard_excess {card: 20}
+discard_excess {card: 18}
+discard_excess {card: 17}
+discard_excess {card: 16}
+discard_excess {card: 15}
+discard_excess {card: 14}
+discard_excess {card: 13}
+discard_excess {card: 12}
+discard_excess {card: 11}
+add_decree {card: 10, column: 0}
+finish_decree_additions {}
+finish_crafting {}
+decree_action {suit: 0, origin: 11, destination: 0, quantity: 1}
+enter_turmoil {}
+choose_new_leader {leader: 2}
+discard_excess {card: 31}
+finish_crafting {}
+build {clearing: 7, kind: 0}
+spend_wood {clearing: 1}
+spend_wood {clearing: 2}
+spend_wood {clearing: 2}
+build {clearing: 7, kind: 0}
+spend_wood {clearing: 5}
+build {clearing: 8, kind: 0}
+spend_wood {clearing: 5}
+spend_wood {clearing: 5}

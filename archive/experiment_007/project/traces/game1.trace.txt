@@ -1,0 +1,45 @@
+choose_board {player: 0, board: 0}
+choose_board {player: 1, board: 1}
+choose_spirit {player: 0, panel: 4, land: 1}
+choose_spirit {player: 1, panel: 7, land: 12}
+choose_blight {card: 0}
+choose_fear {card: 0}
+choose_fear {card: 1}
+choose_fear {card: 2}
+choose_fear {card: 3}
+choose_fear {card: 4}
+choose_fear {card: 5}
+choose_fear {card: 6}
+choose_fear {card: 7}
+choose_fear {card: 8}
+choose_invader {card: 0}
+choose_invader {card: 1}
+choose_invader {card: 2}
+choose_invader {card: 4}
+choose_invader {card: 5}
+choose_invader {card: 6}
+choose_invader {card: 7}
+choose_invader {card: 9}
+choose_invader {card: 10}
+choose_invader {card: 11}
+choose_invader {card: 12}
+choose_invader {card: 13}
+start {}
+grow {player: 0, option: 3}
+grow {player: 1, option: 3}
+ready {player: 0}
+ready {player: 1}
+finish_fast {}
+begin_fear {}
+begin_ravage {}
+begin_build {}
+build_and_explore {}
+finish_slow {}
+grow {player: 0, option: 3}
+grow {player: 1, option: 3}
+ready {player: 0}
+ready {player: 1}
+finish_fast {}
+begin_fear {}
+begin_ravage {}
+ravage_land {land: 1}
